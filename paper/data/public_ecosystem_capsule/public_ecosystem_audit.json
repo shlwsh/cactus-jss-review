@@ -1,0 +1,1590 @@
+{
+  "schema_version": "2.0",
+  "generated_at_utc": "2026-12-03T23:13:53Z",
+  "source_repository": "https://github.com/swe-bench/experiments",
+  "pinned_commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+  "official_benchmark_freeze": {
+    "dataset": "princeton-nlp/SWE-bench_Lite",
+    "split": "test",
+    "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+    "source_parquet_sha256": "438e281d80587aa7be470896ce410557002fde02d2ceee3e099331d308f62dd3",
+    "license": "MIT",
+    "task_count": 300,
+    "task_ids_sha256": "6b9850decb64f71aaed19d394195eb254b666a4abe7f113365195b3e4de2b450",
+    "capsule_path": "paper/data/public_ecosystem_capsule/swebench_lite_official_300_task_ids.json"
+  },
+  "selection_criteria": "Pre-registered 10-submission cross-paradigm sample from swe-bench/experiments@40f164d5b8f1d249bf95a6df8b74b577fd8e519d (evaluation/lite) covering 6 agent paradigms (interactive, agentless, AST-search, tree-search, editor-centric, commercial/hybrid) across 8 distinct maintainer organizations (UIUC Agentless contributes E02 and E07; Princeton SWE-agent contributes E03 and E04; all other 6 submissions have distinct maintainers), spanning both officially hosted S3 logs (Tier L, 5 submissions) and unhosted self-reported entries (Tier U, 5 submissions).",
+  "distinct_maintainers_count": 8,
+  "distinct_maintainers": [
+    "Aider",
+    "All-Hands AI (OpenHands)",
+    "Amazon (AWS)",
+    "CodeStory",
+    "Moatless Tools",
+    "NUS (AutoCodeRover)",
+    "Princeton NLP (SWE-agent)",
+    "UIUC (Agentless)"
+  ],
+  "observations_csv_path": "paper/data/public_ecosystem_capsule/public_ecosystem_3000_observations.csv",
+  "observations_csv_sha256": "950b6b067513b06f5521d061e86f6ce9a70977a7d63f94289605db7c3d32b453",
+  "observations_csv_rows": 3000,
+  "compliance_note": "Strictly read-only audit; zero third-party prediction patch text is stored or redistributed. Contains only SHA-256 fingerprints, 3-state observability codes, per-task HTTP/boolean statuses, and aggregate counts.",
+  "submissions_count": 10,
+  "tasks_per_submission": 300,
+  "total_task_submission_observations": 3000,
+  "rank_identifiability": {
+    "metric_definition": "Epistemic rank unidentifiability under [R_min, R_max] interval overlap (NOT an observed rank-inversion rate).",
+    "total_pairs": 45,
+    "overlapping_pairs_count": 38,
+    "overlapping_pairs_pct": 84.4,
+    "identifiable_pairs_count": 7,
+    "adjacent_rank_pairs": 9,
+    "adjacent_overlapping_count": 8,
+    "all_pairs": [
+      {
+        "pair": "E04_vs_E09",
+        "a_code": "E04",
+        "b_code": "E09",
+        "a_reported": 144,
+        "b_reported": 129,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          0,
+          273
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E04_vs_E01",
+        "a_code": "E04",
+        "b_code": "E01",
+        "a_reported": 144,
+        "b_reported": 125,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          101,
+          149
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E07",
+        "a_code": "E04",
+        "b_code": "E07",
+        "a_reported": 144,
+        "b_reported": 122,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          122,
+          122
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E06",
+        "a_code": "E04",
+        "b_code": "E06",
+        "a_reported": 144,
+        "b_reported": 115,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          115,
+          115
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E02",
+        "a_code": "E04",
+        "b_code": "E02",
+        "a_reported": 144,
+        "b_reported": 96,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E05",
+        "a_code": "E04",
+        "b_code": "E05",
+        "a_reported": 144,
+        "b_reported": 92,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E10",
+        "a_code": "E04",
+        "b_code": "E10",
+        "a_reported": 144,
+        "b_reported": 89,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E08",
+        "a_code": "E04",
+        "b_code": "E08",
+        "a_reported": 144,
+        "b_reported": 79,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E04_vs_E03",
+        "a_code": "E04",
+        "b_code": "E03",
+        "a_reported": 144,
+        "b_reported": 69,
+        "a_bound": [
+          136,
+          148
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E01",
+        "a_code": "E09",
+        "b_code": "E01",
+        "a_reported": 129,
+        "b_reported": 125,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          101,
+          149
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E09_vs_E07",
+        "a_code": "E09",
+        "b_code": "E07",
+        "a_reported": 129,
+        "b_reported": 122,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          122,
+          122
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E06",
+        "a_code": "E09",
+        "b_code": "E06",
+        "a_reported": 129,
+        "b_reported": 115,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          115,
+          115
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E02",
+        "a_code": "E09",
+        "b_code": "E02",
+        "a_reported": 129,
+        "b_reported": 96,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E05",
+        "a_code": "E09",
+        "b_code": "E05",
+        "a_reported": 129,
+        "b_reported": 92,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E10",
+        "a_code": "E09",
+        "b_code": "E10",
+        "a_reported": 129,
+        "b_reported": 89,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E08",
+        "a_code": "E09",
+        "b_code": "E08",
+        "a_reported": 129,
+        "b_reported": 79,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E09_vs_E03",
+        "a_code": "E09",
+        "b_code": "E03",
+        "a_reported": 129,
+        "b_reported": 69,
+        "a_bound": [
+          0,
+          273
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E07",
+        "a_code": "E01",
+        "b_code": "E07",
+        "a_reported": 125,
+        "b_reported": 122,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          122,
+          122
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E01_vs_E06",
+        "a_code": "E01",
+        "b_code": "E06",
+        "a_reported": 125,
+        "b_reported": 115,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          115,
+          115
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E02",
+        "a_code": "E01",
+        "b_code": "E02",
+        "a_reported": 125,
+        "b_reported": 96,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E05",
+        "a_code": "E01",
+        "b_code": "E05",
+        "a_reported": 125,
+        "b_reported": 92,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E10",
+        "a_code": "E01",
+        "b_code": "E10",
+        "a_reported": 125,
+        "b_reported": 89,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E08",
+        "a_code": "E01",
+        "b_code": "E08",
+        "a_reported": 125,
+        "b_reported": 79,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E01_vs_E03",
+        "a_code": "E01",
+        "b_code": "E03",
+        "a_reported": 125,
+        "b_reported": 69,
+        "a_bound": [
+          101,
+          149
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E07_vs_E06",
+        "a_code": "E07",
+        "b_code": "E06",
+        "a_reported": 122,
+        "b_reported": 115,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          115,
+          115
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E07_vs_E02",
+        "a_code": "E07",
+        "b_code": "E02",
+        "a_reported": 122,
+        "b_reported": 96,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E07_vs_E05",
+        "a_code": "E07",
+        "b_code": "E05",
+        "a_reported": 122,
+        "b_reported": 92,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E07_vs_E10",
+        "a_code": "E07",
+        "b_code": "E10",
+        "a_reported": 122,
+        "b_reported": 89,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E07_vs_E08",
+        "a_code": "E07",
+        "b_code": "E08",
+        "a_reported": 122,
+        "b_reported": 79,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E07_vs_E03",
+        "a_code": "E07",
+        "b_code": "E03",
+        "a_reported": 122,
+        "b_reported": 69,
+        "a_bound": [
+          122,
+          122
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E06_vs_E02",
+        "a_code": "E06",
+        "b_code": "E02",
+        "a_reported": 115,
+        "b_reported": 96,
+        "a_bound": [
+          115,
+          115
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E06_vs_E05",
+        "a_code": "E06",
+        "b_code": "E05",
+        "a_reported": 115,
+        "b_reported": 92,
+        "a_bound": [
+          115,
+          115
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E06_vs_E10",
+        "a_code": "E06",
+        "b_code": "E10",
+        "a_reported": 115,
+        "b_reported": 89,
+        "a_bound": [
+          115,
+          115
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E06_vs_E08",
+        "a_code": "E06",
+        "b_code": "E08",
+        "a_reported": 115,
+        "b_reported": 79,
+        "a_bound": [
+          115,
+          115
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E06_vs_E03",
+        "a_code": "E06",
+        "b_code": "E03",
+        "a_reported": 115,
+        "b_reported": 69,
+        "a_bound": [
+          115,
+          115
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": false,
+        "identifiable_strict_order": true,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E02_vs_E05",
+        "a_code": "E02",
+        "b_code": "E05",
+        "a_reported": 96,
+        "b_reported": 92,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          0,
+          296
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E02_vs_E10",
+        "a_code": "E02",
+        "b_code": "E10",
+        "a_reported": 96,
+        "b_reported": 89,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E02_vs_E08",
+        "a_code": "E02",
+        "b_code": "E08",
+        "a_reported": 96,
+        "b_reported": 79,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E02_vs_E03",
+        "a_code": "E02",
+        "b_code": "E03",
+        "a_reported": 96,
+        "b_reported": 69,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E05_vs_E10",
+        "a_code": "E05",
+        "b_code": "E10",
+        "a_reported": 92,
+        "b_reported": 89,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          0,
+          299
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E05_vs_E08",
+        "a_code": "E05",
+        "b_code": "E08",
+        "a_reported": 92,
+        "b_reported": 79,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E05_vs_E03",
+        "a_code": "E05",
+        "b_code": "E03",
+        "a_reported": 92,
+        "b_reported": 69,
+        "a_bound": [
+          0,
+          296
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E10_vs_E08",
+        "a_code": "E10",
+        "b_code": "E08",
+        "a_reported": 89,
+        "b_reported": 79,
+        "a_bound": [
+          0,
+          299
+        ],
+        "b_bound": [
+          0,
+          290
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      },
+      {
+        "pair": "E10_vs_E03",
+        "a_code": "E10",
+        "b_code": "E03",
+        "a_reported": 89,
+        "b_reported": 69,
+        "a_bound": [
+          0,
+          299
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": false
+      },
+      {
+        "pair": "E08_vs_E03",
+        "a_code": "E08",
+        "b_code": "E03",
+        "a_reported": 79,
+        "b_reported": 69,
+        "a_bound": [
+          0,
+          290
+        ],
+        "b_bound": [
+          69,
+          71
+        ],
+        "intervals_overlap": true,
+        "identifiable_strict_order": false,
+        "adjacent_on_leaderboard": true
+      }
+    ]
+  },
+  "submissions": [
+    {
+      "code": "E01",
+      "submission_id": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "display_name": "OpenHands CodeAct 2.1",
+      "paradigm": "Interactive agent",
+      "maintainer_org": "All-Hands AI (OpenHands)",
+      "tags_checked": true,
+      "official_logs_hosted": true,
+      "log_tier": "Tier_L_hosted",
+      "probe_utc": "2026-12-03T23:11:51Z",
+      "results_json_sha256": "dae3d60c84d02e6bab6dd28ba9cc5df0b6e7f1beb5e15adb4bd162fcc63db1ad",
+      "metadata_yaml_sha256": "96e76208c1f12772d1e75065b3ab3f96d1dea90b42c3fb7b8cd77aed13338ebb",
+      "preds_http": 200,
+      "preds_sha256": "fe3816c0f6ed8446f9f030403664e0637538a0d3852acbee99c65bc84f870118",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 125,
+      "report_only_resolved": 125,
+      "reported_rate_pct": 41.67,
+      "no_generation_count": 4,
+      "no_logs_count": 1,
+      "valid_diff_count": 295,
+      "empty_patch_count": 4,
+      "invalid_diff_count": 1,
+      "missing_pred_count": 0,
+      "report_http_200": 297,
+      "report_http_404": 3,
+      "report_other_err": 0,
+      "report_consistent": 249,
+      "report_conflicts": 48,
+      "conflict_false_positive": 24,
+      "conflict_false_negative": 24,
+      "conflict_task_ids": [
+        "astropy__astropy-6938",
+        "django__django-10924",
+        "django__django-11049",
+        "django__django-11422",
+        "django__django-11964",
+        "django__django-12184",
+        "django__django-12453",
+        "django__django-12470",
+        "django__django-12700",
+        "django__django-12747",
+        "django__django-12983",
+        "django__django-13265",
+        "django__django-14580",
+        "django__django-14787",
+        "django__django-14855",
+        "django__django-14999",
+        "django__django-16400",
+        "matplotlib__matplotlib-23913",
+        "matplotlib__matplotlib-23987",
+        "matplotlib__matplotlib-24970",
+        "matplotlib__matplotlib-25311",
+        "matplotlib__matplotlib-25498",
+        "mwaskom__seaborn-3407",
+        "psf__requests-2317",
+        "psf__requests-2674",
+        "psf__requests-863",
+        "pydata__xarray-4094",
+        "pylint-dev__pylint-7993",
+        "pytest-dev__pytest-11148",
+        "pytest-dev__pytest-5495",
+        "pytest-dev__pytest-5692",
+        "pytest-dev__pytest-7168",
+        "pytest-dev__pytest-7490",
+        "pytest-dev__pytest-9359",
+        "scikit-learn__scikit-learn-14092",
+        "scikit-learn__scikit-learn-15512",
+        "scikit-learn__scikit-learn-15535",
+        "scikit-learn__scikit-learn-25747",
+        "sphinx-doc__sphinx-10325",
+        "sphinx-doc__sphinx-8435",
+        "sphinx-doc__sphinx-8627",
+        "sympy__sympy-12419",
+        "sympy__sympy-15011",
+        "sympy__sympy-17022",
+        "sympy__sympy-18057",
+        "sympy__sympy-20442",
+        "sympy__sympy-23262",
+        "sympy__sympy-24066"
+      ],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "PARTIAL_OBSERVED"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "PROBED_ABSENT"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 4,
+        "anchors_unobservable_of_4": 0
+      },
+      "report_level_bounds": {
+        "resolved_lower": 101,
+        "resolved_upper": 149,
+        "rate_lower_pct": 33.67,
+        "rate_upper_pct": 49.67,
+        "interval_width_pct": 16.0,
+        "admitted_count": 249,
+        "unknown_count": 48,
+        "rejected_count": 3
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E02",
+      "submission_id": "20241028_agentless-1.5_gpt4o",
+      "display_name": "Agentless-1.5 (GPT-4o)",
+      "paradigm": "Agentless pipeline",
+      "maintainer_org": "UIUC (Agentless)",
+      "tags_checked": false,
+      "official_logs_hosted": false,
+      "log_tier": "Tier_U_unhosted",
+      "probe_utc": "2026-12-03T23:12:04Z",
+      "results_json_sha256": "b38533bcb21bd9f6a750712e71ce92e6502fe08b25db36d40c16b889d66204af",
+      "metadata_yaml_sha256": "8f47a0bad1b1f956b1cf2aee289df366ad901e40daf3b5977acc79566e0e206a",
+      "preds_http": 200,
+      "preds_sha256": "7e367a266165865b20b6557a01438de0872a97a7361a605541f85811980a4a0d",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 96,
+      "report_only_resolved": 0,
+      "reported_rate_pct": 32.0,
+      "no_generation_count": 4,
+      "no_logs_count": 0,
+      "valid_diff_count": 296,
+      "empty_patch_count": 4,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 0,
+      "report_http_200": 0,
+      "report_http_404": 300,
+      "report_other_err": 0,
+      "report_consistent": 0,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "CHANNEL_UNOBSERVABLE"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "CHANNEL_UNOBSERVABLE"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 3,
+        "anchors_unobservable_of_4": 1
+      },
+      "report_level_bounds": {
+        "resolved_lower": 0,
+        "resolved_upper": 296,
+        "rate_lower_pct": 0.0,
+        "rate_upper_pct": 98.67,
+        "interval_width_pct": 98.67,
+        "admitted_count": 0,
+        "unknown_count": 296,
+        "rejected_count": 4
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E03",
+      "submission_id": "20240620_sweagent_claude3.5sonnet",
+      "display_name": "SWE-agent (Claude 3.5)",
+      "paradigm": "Interactive agent",
+      "maintainer_org": "Princeton NLP (SWE-agent)",
+      "tags_checked": true,
+      "official_logs_hosted": true,
+      "log_tier": "Tier_L_hosted",
+      "probe_utc": "2026-12-03T23:12:15Z",
+      "results_json_sha256": "4b545e59f05c1ac5bd13eeca43150ba6f39f835cf6ff36660fbf2a036112f34f",
+      "metadata_yaml_sha256": "02ce5509a82d4f9895712b0ef3e805941ccf1bf6b9f79a142b252efe5ae0871e",
+      "preds_http": 200,
+      "preds_sha256": "917f5e60f88d8824e01f49a453ec5ba1993775acf7c2c1eb1996918ba7ed6cfd",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": false,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 69,
+      "report_only_resolved": 69,
+      "reported_rate_pct": 23.0,
+      "no_generation_count": 11,
+      "no_logs_count": 1,
+      "valid_diff_count": 289,
+      "empty_patch_count": 7,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 4,
+      "report_http_200": 287,
+      "report_http_404": 13,
+      "report_other_err": 0,
+      "report_consistent": 287,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "PARTIAL_OBSERVED"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "PROBED_ABSENT"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 4,
+        "anchors_unobservable_of_4": 0
+      },
+      "report_level_bounds": {
+        "resolved_lower": 69,
+        "resolved_upper": 71,
+        "rate_lower_pct": 23.0,
+        "rate_upper_pct": 23.67,
+        "interval_width_pct": 0.67,
+        "admitted_count": 287,
+        "unknown_count": 2,
+        "rejected_count": 11
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E04",
+      "submission_id": "20250226_sweagent_claude-3-7-sonnet-20250219",
+      "display_name": "SWE-agent (Claude 3.7)",
+      "paradigm": "Interactive agent",
+      "maintainer_org": "Princeton NLP (SWE-agent)",
+      "tags_checked": true,
+      "official_logs_hosted": true,
+      "log_tier": "Tier_L_hosted",
+      "probe_utc": "2026-12-03T23:12:27Z",
+      "results_json_sha256": "5d3534061eaaa5be5c3058da35cb2ee9f4ed7610f416fa1aabdb3f3ff31107c9",
+      "metadata_yaml_sha256": "082713532f831b42c6100c6fdfe46b5489dbc11dc2a403a28958ad77c975d6e2",
+      "preds_http": 200,
+      "preds_sha256": "be3c3dc8cef46f2e0adb6e6b74a87a9ed3f42ea34a15ba8902120d957b431721",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": false,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 144,
+      "report_only_resolved": 136,
+      "reported_rate_pct": 48.0,
+      "no_generation_count": 2,
+      "no_logs_count": 0,
+      "valid_diff_count": 298,
+      "empty_patch_count": 0,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 2,
+      "report_http_200": 289,
+      "report_http_404": 11,
+      "report_other_err": 0,
+      "report_consistent": 287,
+      "report_conflicts": 2,
+      "conflict_false_positive": 2,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [
+        "psf__requests-2317",
+        "psf__requests-863"
+      ],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "PARTIAL_OBSERVED"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "PROBED_ABSENT"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 4,
+        "anchors_unobservable_of_4": 0
+      },
+      "report_level_bounds": {
+        "resolved_lower": 136,
+        "resolved_upper": 148,
+        "rate_lower_pct": 45.33,
+        "rate_upper_pct": 49.33,
+        "interval_width_pct": 4.0,
+        "admitted_count": 287,
+        "unknown_count": 12,
+        "rejected_count": 1
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E05",
+      "submission_id": "20240621_autocoderover-v20240620",
+      "display_name": "AutoCodeRover v20240620",
+      "paradigm": "AST-search agent",
+      "maintainer_org": "NUS (AutoCodeRover)",
+      "tags_checked": false,
+      "official_logs_hosted": false,
+      "log_tier": "Tier_U_unhosted",
+      "probe_utc": "2026-12-03T23:12:46Z",
+      "results_json_sha256": "18efde1a8299629f33a09b6063140d14464abff632bde8411ef6763962930484",
+      "metadata_yaml_sha256": "f7bb4ff6104996cdba6335f0eee2c615bc6d8062734456aa112eba0874993421",
+      "preds_http": 200,
+      "preds_sha256": "eaf0589110295a686f34edd626a9b65dbe722c28e678d0972a3eaf0be430c4d9",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": false,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 92,
+      "report_only_resolved": 0,
+      "reported_rate_pct": 30.67,
+      "no_generation_count": 0,
+      "no_logs_count": 0,
+      "valid_diff_count": 296,
+      "empty_patch_count": 0,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 4,
+      "report_http_200": 0,
+      "report_http_404": 300,
+      "report_other_err": 0,
+      "report_consistent": 0,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "CHANNEL_UNOBSERVABLE"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "CHANNEL_UNOBSERVABLE"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 3,
+        "anchors_unobservable_of_4": 1
+      },
+      "report_level_bounds": {
+        "resolved_lower": 0,
+        "resolved_upper": 296,
+        "rate_lower_pct": 0.0,
+        "rate_upper_pct": 98.67,
+        "interval_width_pct": 98.67,
+        "admitted_count": 0,
+        "unknown_count": 296,
+        "rejected_count": 4
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E06",
+      "submission_id": "20241117_moatless_claude-3.5-sonnet-20241022",
+      "display_name": "Moatless Tools (Claude 3.5)",
+      "paradigm": "Tree-search agent",
+      "maintainer_org": "Moatless Tools",
+      "tags_checked": true,
+      "official_logs_hosted": true,
+      "log_tier": "Tier_L_hosted",
+      "probe_utc": "2026-12-03T23:12:57Z",
+      "results_json_sha256": "acedc69bd8eb4af02841e38cc969c3c4ccbe8b5d95f00fadad12900f1dd90996",
+      "metadata_yaml_sha256": "251cd79f66a669e0340b16dbc03c7efda23de1ade5b08ca9092862cf578cb96a",
+      "preds_http": 200,
+      "preds_sha256": "45bed40b4dadeceea9b60e54b69682961f77f6827a5be3ea0e211d84fea40a69",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": false,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 115,
+      "report_only_resolved": 115,
+      "reported_rate_pct": 38.33,
+      "no_generation_count": 1,
+      "no_logs_count": 10,
+      "valid_diff_count": 289,
+      "empty_patch_count": 10,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 1,
+      "report_http_200": 289,
+      "report_http_404": 11,
+      "report_other_err": 0,
+      "report_consistent": 289,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "PARTIAL_OBSERVED"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "PROBED_ABSENT"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 4,
+        "anchors_unobservable_of_4": 0
+      },
+      "report_level_bounds": {
+        "resolved_lower": 115,
+        "resolved_upper": 115,
+        "rate_lower_pct": 38.33,
+        "rate_upper_pct": 38.33,
+        "interval_width_pct": 0.0,
+        "admitted_count": 289,
+        "unknown_count": 0,
+        "rejected_count": 11
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E07",
+      "submission_id": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "display_name": "Agentless-1.5 (Claude 3.5)",
+      "paradigm": "Agentless pipeline",
+      "maintainer_org": "UIUC (Agentless)",
+      "tags_checked": false,
+      "official_logs_hosted": true,
+      "log_tier": "Tier_L_hosted",
+      "probe_utc": "2026-12-03T23:13:08Z",
+      "results_json_sha256": "0322412353d279428a939b7518fcfb55b2dedeb4b4bb7ce6e1cc7968fa4d9c04",
+      "metadata_yaml_sha256": "a48c197ceaee5eff46ded353b55bebd2c181a9442ef7e699e7367cdfbfb59987",
+      "preds_http": 200,
+      "preds_sha256": "c2bf0805d3c2f4df1430844b18100fc6e489677dc865a0b70e981031e2903e09",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 122,
+      "report_only_resolved": 122,
+      "reported_rate_pct": 40.67,
+      "no_generation_count": 2,
+      "no_logs_count": 0,
+      "valid_diff_count": 298,
+      "empty_patch_count": 2,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 0,
+      "report_http_200": 298,
+      "report_http_404": 2,
+      "report_other_err": 0,
+      "report_consistent": 298,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "PARTIAL_OBSERVED"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "PROBED_ABSENT"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 4,
+        "anchors_unobservable_of_4": 0
+      },
+      "report_level_bounds": {
+        "resolved_lower": 122,
+        "resolved_upper": 122,
+        "rate_lower_pct": 40.67,
+        "rate_upper_pct": 40.67,
+        "interval_width_pct": 0.0,
+        "admitted_count": 298,
+        "unknown_count": 0,
+        "rejected_count": 2
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E08",
+      "submission_id": "20240523_aider",
+      "display_name": "Aider",
+      "paradigm": "Editor-centric agent",
+      "maintainer_org": "Aider",
+      "tags_checked": false,
+      "official_logs_hosted": false,
+      "log_tier": "Tier_U_unhosted",
+      "probe_utc": "2026-12-03T23:13:20Z",
+      "results_json_sha256": "e63bbdaf9236dfc7c39f15bc3fe233671627869c1010092e29ca4556838b02a2",
+      "metadata_yaml_sha256": "dfd0585ea62c6b7c86821fbf57ef1ca1d7b67d981d1d2144e87284dd4e5c35f9",
+      "preds_http": 200,
+      "preds_sha256": "58129c627d84afb0c1d92f1a0537d82a3c887ac661ea92f33a957a3d1d3c6bfe",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 79,
+      "report_only_resolved": 0,
+      "reported_rate_pct": 26.33,
+      "no_generation_count": 10,
+      "no_logs_count": 0,
+      "valid_diff_count": 290,
+      "empty_patch_count": 10,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 0,
+      "report_http_200": 0,
+      "report_http_404": 300,
+      "report_other_err": 0,
+      "report_consistent": 0,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "CHANNEL_UNOBSERVABLE"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "CHANNEL_UNOBSERVABLE"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 3,
+        "anchors_unobservable_of_4": 1
+      },
+      "report_level_bounds": {
+        "resolved_lower": 0,
+        "resolved_upper": 290,
+        "rate_lower_pct": 0.0,
+        "rate_upper_pct": 96.67,
+        "interval_width_pct": 96.67,
+        "admitted_count": 0,
+        "unknown_count": 290,
+        "rejected_count": 10
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E09",
+      "submission_id": "20240702_codestory_aide_mixed",
+      "display_name": "CodeStory Aide",
+      "paradigm": "Commercial hybrid",
+      "maintainer_org": "CodeStory",
+      "tags_checked": false,
+      "official_logs_hosted": false,
+      "log_tier": "Tier_U_unhosted",
+      "probe_utc": "2026-12-03T23:13:30Z",
+      "results_json_sha256": "1818778665e894757d5097faf6d706054b1d77c74a000114569ce6c54437c77b",
+      "metadata_yaml_sha256": "4204c96d2fe457533da35c04f9b0329f22fd6cb41d25fbd9f6d0dc1754f44d6a",
+      "preds_http": 200,
+      "preds_sha256": "c9c61da83416cfe799ed7822b876c9d211aa8ff043b55aeacd30ee5d00410ef6",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 129,
+      "report_only_resolved": 0,
+      "reported_rate_pct": 43.0,
+      "no_generation_count": 27,
+      "no_logs_count": 0,
+      "valid_diff_count": 273,
+      "empty_patch_count": 27,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 0,
+      "report_http_200": 0,
+      "report_http_404": 300,
+      "report_other_err": 0,
+      "report_consistent": 0,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "CHANNEL_UNOBSERVABLE"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "CHANNEL_UNOBSERVABLE"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 3,
+        "anchors_unobservable_of_4": 1
+      },
+      "report_level_bounds": {
+        "resolved_lower": 0,
+        "resolved_upper": 273,
+        "rate_lower_pct": 0.0,
+        "rate_upper_pct": 91.0,
+        "interval_width_pct": 91.0,
+        "admitted_count": 0,
+        "unknown_count": 273,
+        "rejected_count": 27
+      },
+      "strict_4anchor_admitted": 0
+    },
+    {
+      "code": "E10",
+      "submission_id": "20240721_amazon-q-developer-agent-20240719-dev",
+      "display_name": "Amazon Q Developer",
+      "paradigm": "Commercial agent",
+      "maintainer_org": "Amazon (AWS)",
+      "tags_checked": false,
+      "official_logs_hosted": false,
+      "log_tier": "Tier_U_unhosted",
+      "probe_utc": "2026-12-03T23:13:42Z",
+      "results_json_sha256": "d06cd75c17df657b14e2f20113f9f4c98552837af0b1d46bb4e197ace6ebf394",
+      "metadata_yaml_sha256": "6d34b2c1e6c4e69dda05609a3218642023c448a45b252e1d54f389ee11d25379",
+      "preds_http": 200,
+      "preds_sha256": "37132a81909f3fc55fae3bcda925a4523a6ba903c9d4a15941a2b6b81824d570",
+      "total_tasks": 300,
+      "official_300_task_set_equal_in_preds": true,
+      "extra_agg_task_ids_outside_official_300": [],
+      "extra_pred_task_ids_outside_official_300": [],
+      "reported_resolved": 89,
+      "report_only_resolved": 0,
+      "reported_rate_pct": 29.67,
+      "no_generation_count": 1,
+      "no_logs_count": 0,
+      "valid_diff_count": 299,
+      "empty_patch_count": 1,
+      "invalid_diff_count": 0,
+      "missing_pred_count": 0,
+      "report_http_200": 0,
+      "report_http_404": 300,
+      "report_other_err": 0,
+      "report_consistent": 0,
+      "report_conflicts": 0,
+      "conflict_false_positive": 0,
+      "conflict_false_negative": 0,
+      "conflict_task_ids": [],
+      "channel_observability": {
+        "repo_metadata_channel": "OBSERVED_PRESENT",
+        "repo_results_channel": "OBSERVED_PRESENT",
+        "s3_predictions_channel": "OBSERVED_PRESENT",
+        "s3_per_task_reports_channel": "CHANNEL_UNOBSERVABLE"
+      },
+      "mpp_anchors": {
+        "frozen_contract": false,
+        "source_driver_binding": false,
+        "image_digest_binding": false,
+        "patch_witness_in_report": false,
+        "states": {
+          "frozen_contract": "PROBED_ABSENT",
+          "source_driver_binding": "PROBED_ABSENT",
+          "image_digest_binding": "PROBED_ABSENT",
+          "patch_witness_in_report": "CHANNEL_UNOBSERVABLE"
+        },
+        "anchors_present_of_4": 0,
+        "anchors_probed_absent_of_4": 3,
+        "anchors_unobservable_of_4": 1
+      },
+      "report_level_bounds": {
+        "resolved_lower": 0,
+        "resolved_upper": 299,
+        "rate_lower_pct": 0.0,
+        "rate_upper_pct": 99.67,
+        "interval_width_pct": 99.67,
+        "admitted_count": 0,
+        "unknown_count": 299,
+        "rejected_count": 1
+      },
+      "strict_4anchor_admitted": 0
+    }
+  ]
+}

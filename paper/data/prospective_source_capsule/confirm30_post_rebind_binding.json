@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "sanitization_note": "De-identified frozen contract binding projection for Tier-1 offline verification; zero workstation or internal storage paths. Verbatim frozen contracts remain in controlled Git/Tier-2 archives.",
+  "phase": "post_rebind",
+  "experiment_id": "EXP-CACTUS-SWEBENCH-T07-CONFIRM30-OFFICIAL-FLASH-20261123T094448Z",
+  "contract_git_commit": "893c2edb6f201970bf88cf1761fdb0ef1594ffd3",
+  "contract_repo_path": "ist/experiments/contracts/EXP-CACTUS-SWEBENCH-T07-CONFIRM30-OFFICIAL-FLASH-20261123T094448Z.json",
+  "contract_file_sha256": "cc704ace914ce34daedacd79c5c1e7eda111662430e91f053354280c98526aca",
+  "contract_canonical_sha256": "77b417da9da3441445a35eedc4b0b48c7ccf42533d67ba37bca1d8dd21ee452d",
+  "source": {
+    "git_commit": "ac4d704a64f2a296d8092ee162c34aba4178a51a"
+  },
+  "workload": {
+    "driver": "scripts/cactus_swebench_predict.py",
+    "sha256": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+  },
+  "derivation": {
+    "script": "scripts/aggregate_lite50_results.py",
+    "sha256": "6914f57e76939915ec52b1e865ef530d37f5f962bb4b77a156e4c75a2176da49"
+  }
+}

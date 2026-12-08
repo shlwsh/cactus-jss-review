@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-03T10:27:22Z",
+  "sanitization_note": "De-identified derived projection of T07 Repeat-12 sealed RUNs; all workstation paths stripped.",
+  "experiment_id": "EXP-CACTUS-SWEBENCH-T07-REPEAT12-OFFICIAL-FLASH-20261123T133155Z",
+  "frozen_contract_file_sha256": "e4296940db23b5219526af0a787b13db6713c6a572a1d4afbec76c896f676ca5",
+  "frozen_contract_canonical_sha256": "b5c5d0d8850c3a86e6f6781fd9c1b0e160ecaf358de5e876f118503d025b523a",
+  "frozen_receipt_sha256": "7a8681fdc3d0b731f426a1e3445e31ba5532e1ce1698eef75aaefc9328a8bbca",
+  "source_commit": "ac4d704a64f2a296d8092ee162c34aba4178a51a",
+  "workload_driver": "scripts/cactus_swebench_predict.py",
+  "declared_driver_sha256": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f",
+  "contract_images_sanitized": [
+    {
+      "key": "eval_001",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11001",
+      "digest": "sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7"
+    },
+    {
+      "key": "eval_002",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11001",
+      "digest": "sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7"
+    },
+    {
+      "key": "eval_003",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11001",
+      "digest": "sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7"
+    },
+    {
+      "key": "eval_004",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11001",
+      "digest": "sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7"
+    },
+    {
+      "key": "eval_005",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_006",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_007",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_008",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_009",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_010",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_011",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    },
+    {
+      "key": "eval_012",
+      "repository": "swebench/sweb.eval.x86_64.django_1776_django-11019",
+      "digest": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18"
+    }
+  ],
+  "slots": [
+    {
+      "idx": "01",
+      "plan_slot_id": "T07-S006",
+      "task_id": "django__django-11001",
+      "run_id": "RUN-20261123T133850Z-9C0073AC",
+      "integrity_passed": true,
+      "evaluator_valid": true,
+      "resolved": true,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11001@sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7",
+      "bundle_checksums_sha256": "db675cae2cc634f68a6603f2b233ae2a1b416f98e69c2aa85ec3aceba67aa4d9",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "02",
+      "plan_slot_id": "T07-S032",
+      "task_id": "django__django-11001",
+      "run_id": "RUN-20261123T134030Z-F3002079",
+      "integrity_passed": true,
+      "evaluator_valid": true,
+      "resolved": true,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11001@sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7",
+      "bundle_checksums_sha256": "518f85ef71200db146bf66e24ed20520f79aa9a0b7fe858b9a0fbf2f2b1e0599",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "03",
+      "plan_slot_id": "T07-S033",
+      "task_id": "django__django-11001",
+      "run_id": "RUN-20261123T134254Z-7E70C6BF",
+      "integrity_passed": true,
+      "evaluator_valid": true,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11001@sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7",
+      "bundle_checksums_sha256": "92480415fb00f7c824603d862acaa164d186d5a8f8ac03ae49b64a5f39f49fbb",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "04",
+      "plan_slot_id": "T07-S034",
+      "task_id": "django__django-11001",
+      "run_id": "RUN-20261123T134604Z-2E8C362C",
+      "integrity_passed": true,
+      "evaluator_valid": true,
+      "resolved": true,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11001@sha256:68c61032db48a5eef2175532d3555e20acdd426aa5b426ba3acfe34a0ddd83b7",
+      "bundle_checksums_sha256": "c1eb07596c4b6f428cd44277004f42e2650f97fdbd21a30c6b466a0aa3cb2cf7",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "05",
+      "plan_slot_id": "T07-S035",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T134816Z-4AC392AC",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "f2261bf0d5f19b5b05cb6f686f12549ffaf39ddbba68ea27910fd4533f08548d",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "06",
+      "plan_slot_id": "T07-S036",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T135436Z-4975C923",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "62e6246165be9e3591c228f50b4d4c8397bb7813bca9290019e99396ec6dbeb7",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "07",
+      "plan_slot_id": "T07-S037",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T140116Z-082EAE40",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "5d5348b09e81b5cb900b0fa10fcea1418164841a802266d6f6b383fb98def957",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "08",
+      "plan_slot_id": "T07-S038",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T140748Z-44E8F22D",
+      "integrity_passed": true,
+      "evaluator_valid": true,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "540ca1e34d480d84466ec7944f2cc7d79a1ed2648133eee5e57325eaf149931d",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "09",
+      "plan_slot_id": "T07-S039",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T141533Z-9CED74C0",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "dd1acf5b75f38db24e204ce08a834e60cfd08c556c4fd03091fec3ae30933d01",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "10",
+      "plan_slot_id": "T07-S040",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T142131Z-B02E4D30",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "dc18a9e6629da26b0c18a4411fa81eb103ad299d6d439db274f9a7a97df908c9",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "11",
+      "plan_slot_id": "T07-S041",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T142715Z-BB0AC677",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "5ee7cfe7d3862383125140a983017aa662e10220ad21552d39037ad2d68b715f",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "idx": "12",
+      "plan_slot_id": "T07-S042",
+      "task_id": "django__django-11019",
+      "run_id": "RUN-20261123T143120Z-65E4A3B9",
+      "integrity_passed": true,
+      "evaluator_valid": false,
+      "resolved": false,
+      "observed_evaluator_image": "swebench/sweb.eval.x86_64.django_1776_django-11019@sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "bundle_checksums_sha256": "8596eadfce2553fc70b337064826783fe5cd66f496e12b504316319008802be0",
+      "legacy_frozen_admitted": false,
+      "legacy_frozen_stage": "semantic",
+      "legacy_frozen_reasons": [
+        "evaluator_image_contract_mismatch",
+        "no_valid_official_evaluator",
+        "no_valid_prediction_patch",
+        "raw_evidence_not_verified_measured"
+      ],
+      "source_driver_sha256_from_git": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    }
+  ]
+}

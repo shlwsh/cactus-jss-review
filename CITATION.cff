@@ -1,16 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this review artifact, please cite both the exact version DOI minted by Zenodo for this release and the accompanying JSS manuscript."
-title: "CACTUS: Auditable Evidence Admission for Repository-Level Software Engineering Agent Benchmarks — Review Artifact v1.51"
-version: "1.51"
-date-released: "2026-11-22"
-url: "https://github.com/shlwsh/cactus-jss-review/releases/tag/cactus-jss-review-v1.51"
+message: "CACTUS EMSE submission review artifact v4.1."
+title: "Auditing What Coding-Agent Benchmarks Actually Test: Container Execution Witnesses and Forensics on SWE-bench"
+version: "4.1"
+# Provided for review as a supplementary ZIP.
+# Artifact series concept DOI: 10.5281/zenodo.23205936
+# Previous public review artifact (v1.52) DOI: 10.5281/zenodo.24451705
+repository-code: "https://github.com/shlwsh/p5-acm"
+url: "https://github.com/shlwsh/p5-acm"
 license: CC-BY-4.0
 authors:
+  - family-names: Zhao
+    given-names: Daping
+    affiliation: "Winning Health Technology Group Co., Ltd."
+    email: "zdp@winning.com.cn"
   - family-names: Shi
     given-names: Honglei
     orcid: "https://orcid.org/0009-0009-7640-0303"
     affiliation: "Taiyuan University of Technology"
-  - family-names: Zhao
-    given-names: Juanjuan
-    affiliation: "Taiyuan University of Technology"
-doi: "10.5281/zenodo.23205936"
+    email: "shihonglei0042@link.tyut.edu.cn"

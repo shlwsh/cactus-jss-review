@@ -1,0 +1,268 @@
+{
+  "baseline_version": "1.55",
+  "confirm_receipt_sha256": "3039665e51e5207b0b51701a11acf90bdc6361827e35e7eaa07c4f3e48fa56fa",
+  "confirmation_slots": [
+    {
+      "idx": "01",
+      "makeup": false,
+      "run_id": "RUN-20261123T095513Z-8424E8D1",
+      "task_id": "astropy__astropy-14365"
+    },
+    {
+      "idx": "02",
+      "makeup": false,
+      "run_id": "RUN-20261123T095817Z-D61BEA4A",
+      "task_id": "astropy__astropy-6938"
+    },
+    {
+      "idx": "03",
+      "makeup": false,
+      "run_id": "RUN-20261123T101109Z-B9DDDED0",
+      "task_id": "django__django-10914"
+    },
+    {
+      "idx": "04",
+      "makeup": false,
+      "run_id": "RUN-20261123T101355Z-DB4415DB",
+      "task_id": "django__django-10924"
+    },
+    {
+      "idx": "05",
+      "makeup": false,
+      "run_id": "RUN-20261123T101615Z-E766E945",
+      "task_id": "django__django-11001"
+    },
+    {
+      "idx": "06",
+      "makeup": true,
+      "run_id": "RUN-20261123T121052Z-0392D1E5",
+      "task_id": "django__django-11019"
+    },
+    {
+      "idx": "07",
+      "makeup": false,
+      "run_id": "RUN-20261123T101939Z-E3D0A712",
+      "task_id": "django__django-11039"
+    },
+    {
+      "idx": "08",
+      "makeup": false,
+      "run_id": "RUN-20261123T102208Z-6BF0138B",
+      "task_id": "django__django-11049"
+    },
+    {
+      "idx": "09",
+      "makeup": false,
+      "run_id": "RUN-20261123T102545Z-A930FF64",
+      "task_id": "django__django-11179"
+    },
+    {
+      "idx": "10",
+      "makeup": false,
+      "run_id": "RUN-20261123T102918Z-645D5B9E",
+      "task_id": "django__django-11283"
+    },
+    {
+      "idx": "11",
+      "makeup": false,
+      "run_id": "RUN-20261123T103455Z-9FDE4105",
+      "task_id": "django__django-11620"
+    },
+    {
+      "idx": "12",
+      "makeup": false,
+      "run_id": "RUN-20261123T104341Z-C7F191C4",
+      "task_id": "django__django-11630"
+    },
+    {
+      "idx": "13",
+      "makeup": false,
+      "run_id": "RUN-20261123T105535Z-2A9CCE69",
+      "task_id": "django__django-11742"
+    },
+    {
+      "idx": "14",
+      "makeup": false,
+      "run_id": "RUN-20261123T110148Z-B7991E89",
+      "task_id": "django__django-11815"
+    },
+    {
+      "idx": "15",
+      "makeup": false,
+      "run_id": "RUN-20261123T110419Z-0B295798",
+      "task_id": "django__django-11848"
+    },
+    {
+      "idx": "16",
+      "makeup": false,
+      "run_id": "RUN-20261123T110654Z-3653E6C1",
+      "task_id": "django__django-11905"
+    },
+    {
+      "idx": "17",
+      "makeup": false,
+      "run_id": "RUN-20261123T110956Z-2252A96E",
+      "task_id": "django__django-11910"
+    },
+    {
+      "idx": "18",
+      "makeup": false,
+      "run_id": "RUN-20261123T111829Z-D3ACD246",
+      "task_id": "django__django-12184"
+    },
+    {
+      "idx": "19",
+      "makeup": false,
+      "run_id": "RUN-20261123T112321Z-417256D7",
+      "task_id": "django__django-12284"
+    },
+    {
+      "idx": "20",
+      "makeup": false,
+      "run_id": "RUN-20261123T112705Z-1457687B",
+      "task_id": "django__django-12286"
+    },
+    {
+      "idx": "21",
+      "makeup": false,
+      "run_id": "RUN-20261123T113025Z-A8272B93",
+      "task_id": "django__django-12308"
+    },
+    {
+      "idx": "22",
+      "makeup": false,
+      "run_id": "RUN-20261123T113315Z-4C307176",
+      "task_id": "django__django-12453"
+    },
+    {
+      "idx": "23",
+      "makeup": false,
+      "run_id": "RUN-20261123T113554Z-5D4A9531",
+      "task_id": "django__django-12470"
+    },
+    {
+      "idx": "24",
+      "makeup": false,
+      "run_id": "RUN-20261123T114326Z-83321217",
+      "task_id": "django__django-12497"
+    },
+    {
+      "idx": "25",
+      "makeup": false,
+      "run_id": "RUN-20261123T114556Z-C75CF138",
+      "task_id": "django__django-12589"
+    },
+    {
+      "idx": "26",
+      "makeup": false,
+      "run_id": "RUN-20261123T114847Z-48D36DAB",
+      "task_id": "django__django-12708"
+    },
+    {
+      "idx": "27",
+      "makeup": false,
+      "run_id": "RUN-20261123T115152Z-CEE22108",
+      "task_id": "django__django-12747"
+    },
+    {
+      "idx": "28",
+      "makeup": false,
+      "run_id": "RUN-20261123T115711Z-E8180C81",
+      "task_id": "django__django-12856"
+    },
+    {
+      "idx": "29",
+      "makeup": false,
+      "run_id": "RUN-20261123T120352Z-7FDC08AF",
+      "task_id": "django__django-12908"
+    },
+    {
+      "idx": "30",
+      "makeup": false,
+      "run_id": "RUN-20261123T120712Z-28309403",
+      "task_id": "django__django-13220"
+    }
+  ],
+  "historical_inventory_sha256": "e9b3e2627ee934b78365414af3cceb54c25fdb1eaa021ebf77048bec401208f8",
+  "historical_known_unavailable_run_ids": [
+    "RUN-20261002T044912Z-7115647E",
+    "RUN-20261002T045143Z-BA9F81E3",
+    "RUN-20261002T045450Z-A6C33A2D",
+    "RUN-20261002T045725Z-83E72002",
+    "RUN-20261002T045818Z-9DF9371F",
+    "RUN-20261002T054439Z-44536925",
+    "RUN-20261002T054507Z-AD167F24",
+    "RUN-20261002T054622Z-13DF28BB",
+    "RUN-20261002T054652Z-D5C8B842",
+    "RUN-20261002T054740Z-F4862DF1",
+    "RUN-20261002T054847Z-41427CA6",
+    "RUN-20261002T054940Z-39F9A7FA",
+    "RUN-20261002T055016Z-508A2B71",
+    "RUN-20261002T055123Z-638E83BF",
+    "RUN-20261002T055219Z-735905CE",
+    "RUN-20261002T055328Z-708D1C59",
+    "RUN-20261002T055440Z-574D2A35",
+    "RUN-20261002T055606Z-C603773A",
+    "RUN-20261002T055720Z-7C72165B",
+    "RUN-20261002T055844Z-E222C238",
+    "RUN-20261002T055953Z-4103F8E0",
+    "RUN-20261002T060107Z-BC137900",
+    "RUN-20261002T060215Z-3ABD96FB",
+    "RUN-20261002T060308Z-6CE60DC2",
+    "RUN-20261002T060356Z-4E9A3144",
+    "RUN-20261002T060528Z-B84CD386",
+    "RUN-20261002T060648Z-453D0BD7",
+    "RUN-20261002T060740Z-83723C0A",
+    "RUN-20261002T060856Z-F2568DE6",
+    "RUN-20261002T061006Z-D6E7F19C",
+    "RUN-20261002T061111Z-6A44D84B",
+    "RUN-20261002T072755Z-0A4BC1AA",
+    "RUN-20261002T073547Z-C56CEE7A",
+    "RUN-20261002T074433Z-B50E03D4",
+    "RUN-20261002T074858Z-B6318EB6",
+    "RUN-20261002T075955Z-6322D03C",
+    "RUN-20261002T080617Z-98E5B0BE",
+    "RUN-20261002T081312Z-3FB55D9A",
+    "RUN-20261002T082314Z-D3E0297D",
+    "RUN-20261002T082851Z-4C2E4F0A",
+    "RUN-20261002T084916Z-6969601F",
+    "RUN-20261002T100241Z-B0C179C2"
+  ],
+  "historical_required_run_ids": [
+    "RUN-20261002T141400Z-684378B3",
+    "RUN-20261002T143602Z-3E817A61",
+    "RUN-20261002T143647Z-4D06C2E5",
+    "RUN-20261002T143854Z-10285829",
+    "RUN-20261002T144031Z-37F9F21B",
+    "RUN-20261002T144217Z-BD06B24B",
+    "RUN-20261002T144417Z-AF25E061",
+    "RUN-20261002T144613Z-D4ACBFAE",
+    "RUN-20261002T144751Z-E1073D3D",
+    "RUN-20261002T144953Z-D9B91A0A",
+    "RUN-20261002T145145Z-2E5D501E",
+    "RUN-20261002T145350Z-8C90BC27",
+    "RUN-20261002T145556Z-9F55F2FD",
+    "RUN-20261002T145806Z-D30EF218",
+    "RUN-20261002T150023Z-8DE4B540",
+    "RUN-20261002T150233Z-C1045EBB",
+    "RUN-20261002T150414Z-A5896D9C",
+    "RUN-20261002T150618Z-BDF36C41",
+    "RUN-20261002T150801Z-A2A62332",
+    "RUN-20261002T151010Z-DB4F1F90",
+    "RUN-20261002T151215Z-0FBAE17D",
+    "RUN-20261002T151415Z-2CF2683A",
+    "RUN-20261002T151624Z-F08F0FDB",
+    "RUN-20261002T151830Z-A9E5C19B",
+    "RUN-20261002T152104Z-DED4097B",
+    "RUN-20261002T152337Z-2DF45C4F",
+    "RUN-20261002T152552Z-19116EDB",
+    "RUN-20261002T152801Z-CE89F0D9",
+    "RUN-20261002T153012Z-43B6E373"
+  ],
+  "paired": {
+    "confirmation_acceptance_run_id": "RUN-20261123T101939Z-E3D0A712",
+    "historical_rejection_run_id": "RUN-20261002T144217Z-BD06B24B",
+    "task_id": "django__django-11039"
+  },
+  "schema_version": "1.0"
+}

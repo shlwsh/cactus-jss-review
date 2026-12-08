@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-07T07:49:32Z",
+  "task_id": "T17-29",
+  "summary": {
+    "profiles_count": 3,
+    "iterations_per_profile": 10,
+    "overall_mean_ms": 4.96,
+    "overall_median_ms": 3.63,
+    "max_profile_median_ms": 10.16,
+    "witness_json_bytes": 1294,
+    "all_verified": true
+  },
+  "profiles": [
+    {
+      "profile": "small_10_files",
+      "repo_file_count": 14,
+      "iterations": 10,
+      "mean_ms": 1.07,
+      "median_ms": 1.05,
+      "p95_ms": 1.22,
+      "witness_bytes": 1294
+    },
+    {
+      "profile": "medium_50_files",
+      "repo_file_count": 54,
+      "iterations": 10,
+      "mean_ms": 3.65,
+      "median_ms": 3.63,
+      "p95_ms": 3.72,
+      "witness_bytes": 1294
+    },
+    {
+      "profile": "large_150_files",
+      "repo_file_count": 154,
+      "iterations": 10,
+      "mean_ms": 10.16,
+      "median_ms": 10.16,
+      "p95_ms": 10.25,
+      "witness_bytes": 1294
+    }
+  ]
+}

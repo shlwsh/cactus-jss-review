@@ -1,0 +1,612 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-07T14:31:13Z",
+  "total_cited": 43,
+  "records": [
+    {
+      "citation_key": "acmartifacts",
+      "url": "https://sigir.org/general-information/acm-sigir-artifact-badging/",
+      "final_url": "https://sigir.org/general-information/acm-sigir-artifact-badging/",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/acmartifacts.html",
+      "sha256": "c408fc5e0038deb402199048be36b05f5e4aeefa9807d7416190159cde28804b",
+      "file_size_bytes": 69119
+    },
+    {
+      "citation_key": "agentbench",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "final_url": "https://arxiv.org/abs/2308.03688",
+      "official_metadata": {
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "author": "Liu, Xiao and Yu, Hao and Zhang, Hanchen and Xu, Yifan and Lei, Xuanyu and Lai, Hanyu and Gu, Yu and Ding, Hangliang and Men, Kaiwen and Yang, Kejuan and Zhang, Shudan and Deng, Xiang and Zeng, Aohan and Du, Zhengxiao and Zhang, Chenhui and Shen, Sheng and Zhang, Tianjun and Su, Yu and Sun, Huan and Huang, Minlie and Dong, Yuxiao and Tang, Jie",
+        "year": "2023"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/agentbench.html",
+      "sha256": "22e40fdd7063a73e52408054c0a3b3930d1bbfb428a23ad602f7acbe265ade8d",
+      "file_size_bytes": 44732
+    },
+    {
+      "citation_key": "agentless",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "final_url": "https://arxiv.org/abs/2407.01489",
+      "official_metadata": {
+        "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+        "author": "Xia, Chunqiu Steven and Deng, Yinlin and Dunn, Soren and Zhang, Lingming",
+        "year": "2024"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/agentless.html",
+      "sha256": "f48c210286c9176c9b9d0abfcc2d12fa1107a0118c94231847ee27f18793f1e5",
+      "file_size_bytes": 43874
+    },
+    {
+      "citation_key": "agentretrievalbench2026",
+      "url": "https://arxiv.org/abs/2607.24882",
+      "final_url": "https://arxiv.org/abs/2607.24882",
+      "official_metadata": {
+        "title": "Agent Retrieval Bench: Evaluating Repository Context Retrieval for Coding Agents",
+        "author": "Qin, Bowen and Xie, Yi",
+        "year": "2026"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/agentretrievalbench2026.html",
+      "sha256": "7ce74a6a7450ad68c469a744b183adab346174de9a1ac7a1ffe9baab17ca22a8",
+      "file_size_bytes": 43347
+    },
+    {
+      "citation_key": "arxiv210703374",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "final_url": "https://arxiv.org/abs/2107.03374",
+      "official_metadata": {
+        "title": "Evaluating Large Language Models Trained on Code",
+        "author": "Chen, Mark and Tworek, Jerry and Jun, Heewoo and Yuan, Qiming and Pinto, Henrique Ponde de Oliveira and Kaplan, Jared and Edwards, Harri and Burda, Yuri and Joseph, Nicholas and Brockman, Greg and Ray, Alex and Puri, Raul and Krueger, Gretchen and Petrov, Michael and Khlaaf, Heidy and Sastry, Girish and Mishkin, Pamela and Chan, Brooke and Gray, Scott and Ryder, Nick and Pavlov, Mikhail and Power, Alethea and Kaiser, Lukasz and Bavarian, Mohammad and Winter, Clemens and Tillet, Philippe and Such, Felipe Petroski and Cummings, Dave and Plappert, Matthias and Chantzis, Fotios and Barnes, Elizabeth and Herbert-Voss, Ariel and Guss, William Hebgen and Nichol, Alex and Paino, Alex and Tezak, Nikolas and Tang, Jie and Babuschkin, Igor and Balaji, Suchir and Jain, Shantanu and Saunders, William and Hesse, Christopher and Carr, Andrew N. and Leike, Jan and Achiam, Josh and Misra, Vedant and Morikawa, Evan and Radford, Alec and Knight, Matthew and Brundage, Miles and Murati, Mira and Mayer, Katie and Welinder, Peter and McGrew, Bob and Amodei, Dario and McCandlish, Sam and Sutskever, Ilya and Zaremba, Wojciech",
+        "year": "2021"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/arxiv210703374.html",
+      "sha256": "a3c4f548b0712ae6efeb3a4af3ebce52a8296274c35cf293fef8ca28d04fbd15",
+      "file_size_bytes": 51693
+    },
+    {
+      "citation_key": "arxiv230912499",
+      "url": "https://api.crossref.org/works/10.1145/3643757",
+      "final_url": "https://api.crossref.org/works/10.1145/3643757",
+      "official_metadata": {
+        "title": "CodePlan: Repository-Level Coding using LLMs and Planning",
+        "author": "Bairi, Ramakrishna and Sonwane, Atharv and Kanade, Aditya and C., Vageesh D. and Iyer, Arun and Parthasarathy, Suresh and Rajamani, Sriram and Ashok, B. and Shet, Shashank",
+        "year": "2024",
+        "journal": "Proceedings of the ACM on Software Engineering"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/arxiv230912499.json",
+      "sha256": "4b3124b1bc156dfa9893df1219b057f84264cc227dc9fe04870d721c9a6d8b27",
+      "file_size_bytes": 37965
+    },
+    {
+      "citation_key": "arxiv240113178",
+      "url": "https://arxiv.org/abs/2401.13178",
+      "final_url": "https://arxiv.org/abs/2401.13178",
+      "official_metadata": {
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "author": "Ma, Chang and Zhang, Junlei and Zhu, Zhihao and Yang, Cheng and Yang, Yujiu and Jin, Yaohui and Lan, Zhenzhong and Kong, Lingpeng and He, Junxian",
+        "year": "2024"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/arxiv240113178.html",
+      "sha256": "c7c53aabf723368d40f61d79a3b07f5dc5123078c9cd5bb69c75c34f410d47c5",
+      "file_size_bytes": 42860
+    },
+    {
+      "citation_key": "arxiv240405427",
+      "url": "https://api.crossref.org/works/10.1145/3650212.3680384",
+      "final_url": "https://api.crossref.org/works/10.1145/3650212.3680384",
+      "official_metadata": {
+        "title": "AutoCodeRover: Autonomous Program Improvement",
+        "author": "Zhang, Yuntong and Ruan, Haifeng and Fan, Zhiyu and Roychoudhury, Abhik",
+        "year": "2024",
+        "booktitle": "Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/arxiv240405427.json",
+      "sha256": "dc4f4f7ae0a280f5c3b19a15c4e8642e5685b6a708d084bc8dffa59a55273127",
+      "file_size_bytes": 13276
+    },
+    {
+      "citation_key": "arxiv240512132",
+      "url": "https://arxiv.org/abs/2405.12132",
+      "final_url": "https://arxiv.org/abs/2405.12132",
+      "official_metadata": {
+        "title": "A Vision on Open Science for the Evolution of Software Engineering Research and Practice",
+        "author": "OliveiraJr, Edson and Madeiral, Fernanda and Santos, Alcemir Rodrigues and von Flach, Christina and Soares, Sergio",
+        "year": "2024"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/arxiv240512132.html",
+      "sha256": "b5a2ffba9d4d4f53c9e98e8c70ca41a666141739e609bc57c7fcc6eab02579a1",
+      "file_size_bytes": 42408
+    },
+    {
+      "citation_key": "arxiv250916941",
+      "url": "https://arxiv.org/abs/2509.16941",
+      "final_url": "https://arxiv.org/abs/2509.16941",
+      "official_metadata": {
+        "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+        "author": "Deng, Xiang and Da, Jeff and Pan, Edwin and He, Yannis Yiming and Ide, Charles and Garg, Kanak and Lauffer, Niklas and Park, Andrew and Pasari, Nitin and Rane, Chetan and Sampath, Karmini and Krishnan, Maya and Kundurthy, Srivatsa and Hendryx, Sean and Wang, Zifan and Bharadwaj, Vijay and Holm, Jeff and Aluri, Raja and Zhang, Chen Bo Calvin and Jacobson, Noah and Liu, Bing and Kenstler, Brad",
+        "year": "2025"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/arxiv250916941.html",
+      "sha256": "21f69a25e615c4223357fe653663aeb94f962732cbbb1277e827bd3014f9df53",
+      "file_size_bytes": 45614
+    },
+    {
+      "citation_key": "ceka2026apr",
+      "url": "https://api.crossref.org/works/10.1145/3832285",
+      "final_url": "https://api.crossref.org/works/10.1145/3832285",
+      "official_metadata": {
+        "title": "Understanding Automated Program Repair Agents through the Lens of Traceability: An Empirical Study",
+        "author": "Ceka, Ira and Mitchell, Hailie and Pujar, Saurabh and Buratti, Luca and Ramji, Shyam and Yang, Junfeng and Kaiser, Gail and Ray, Baishakhi",
+        "year": "2026",
+        "journal": "Proceedings of the ACM on Software Engineering"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T121555Z/ceka2026apr.json",
+      "sha256": "1ae0c08b2d8507fc3cfa17181379c57f9a1fe827b4399e0beaedfa9f2f223c78",
+      "file_size_bytes": 18810
+    },
+    {
+      "citation_key": "defects4j2014",
+      "url": "https://api.crossref.org/works/10.1145/2610384.2628055",
+      "final_url": "https://api.crossref.org/works/10.1145/2610384.2628055",
+      "official_metadata": {
+        "title": "Defects4J: a database of existing faults to enable controlled testing studies for Java programs"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/defects4j2014.json",
+      "sha256": "9f64218fa6661db71d6666d40dea38681ee47332c75204b9bc89efb8300fd75e",
+      "file_size_bytes": 3629
+    },
+    {
+      "citation_key": "fair2016",
+      "url": "https://api.crossref.org/works/10.1038/sdata.2016.18",
+      "final_url": "https://api.crossref.org/works/10.1038/sdata.2016.18",
+      "official_metadata": {
+        "title": "The FAIR Guiding Principles for scientific data management and stewardship"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/fair2016.json",
+      "sha256": "179f42ad22aca7ed4415f6838be9b4cf65c043208ea6801df4b939afd7dac408",
+      "file_size_bytes": 25378
+    },
+    {
+      "citation_key": "gao2026evidencebounds",
+      "url": "https://arxiv.org/abs/2605.10448",
+      "final_url": "https://arxiv.org/abs/2605.10448",
+      "official_metadata": {
+        "title": "Can Agent Benchmarks Support Their Scores? Evidence-Supported Bounds for Interactive-Agent Evaluation",
+        "author": "Gao, Shanshan and Zhou, Liyi",
+        "year": "2026"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T103606Z/gao2026evidencebounds.html",
+      "sha256": "13c304b2b201de255b6bd76933cd9e5a4c34727caae61acfd579af3e0463c62f",
+      "file_size_bytes": 42507
+    },
+    {
+      "citation_key": "goodenough2017",
+      "url": "https://api.crossref.org/works/10.1371/journal.pcbi.1005510",
+      "final_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1005510",
+      "official_metadata": {
+        "title": "Good enough practices in scientific computing"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/goodenough2017.json",
+      "sha256": "d46a2d7acf97ec36265850c94a6bd8ab9a03d4d38026150d2117dac8654a415b",
+      "file_size_bytes": 8217
+    },
+    {
+      "citation_key": "hou2024llmse",
+      "url": "https://api.crossref.org/works/10.1145/3695988",
+      "final_url": "https://api.crossref.org/works/10.1145/3695988",
+      "official_metadata": {
+        "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
+        "author": "Hou, Xinyi and Zhao, Yanjie and Liu, Yue and Yang, Zhou and Wang, Kailong and Li, Li and Luo, Xiapu and Lo, David and Grundy, John and Wang, Haoyu",
+        "year": "2024",
+        "journal": "ACM Transactions on Software Engineering and Methodology"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/hou2024llmse.json",
+      "sha256": "6502185c818c19d328466fa755319da8048c1ee5af2947046cbc31b70bea4fc0",
+      "file_size_bytes": 163797
+    },
+    {
+      "citation_key": "icse2026patch",
+      "url": "https://api.crossref.org/works/10.1145/3744916.3764576",
+      "final_url": "https://api.crossref.org/works/10.1145/3744916.3764576",
+      "official_metadata": {
+        "title": "Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study",
+        "author": "Wang, You and Pradel, Michael and Liu, Zhongxin",
+        "year": "2026",
+        "booktitle": "Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T103615Z/icse2026patch.json",
+      "sha256": "ea9ea200568ae007ac73feef5513e8ef6d24ffa2c3e6d272539dab434b28eb05",
+      "file_size_bytes": 16555
+    },
+    {
+      "citation_key": "jia2011mutation",
+      "url": "https://api.crossref.org/works/10.1109/tse.2010.62",
+      "final_url": "https://api.crossref.org/works/10.1109/tse.2010.62",
+      "official_metadata": {
+        "title": "An Analysis and Survey of the Development of Mutation Testing",
+        "author": "Jia, Yue and Harman, Mark",
+        "year": "2011",
+        "journal": "IEEE Transactions on Software Engineering"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/jia2011mutation.json",
+      "sha256": "353958022d4f841c597e97a94b4c3accaeef8244f839b81c69932ed59857a2bd",
+      "file_size_bytes": 28904
+    },
+    {
+      "citation_key": "kapoor2025hal",
+      "url": "https://arxiv.org/abs/2510.11977",
+      "final_url": "https://arxiv.org/abs/2510.11977",
+      "official_metadata": {
+        "title": "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation",
+        "author": "Kapoor, Sayash and Stroebl, Benedikt and Kirgis, Peter and Nadgir, Nitya and Siegel, Zachary S and Wei, Boyi and Xue, Tianci and Chen, Ziru and Chen, Felix and Utpala, Saiteja and Ndzomga, Franck and Oruganty, Dheeraj and Luskin, Sophie and Liu, Kangheng and Yu, Botao and Arora, Amit and Hahm, Dongyoon and Trivedi, Harsh and Sun, Huan and Lee, Juyong and Jin, Tengjun and Mai, Yifan and Zhou, Yifei and Zhu, Yuxuan and Bommasani, Rishi and Kang, Daniel and Song, Dawn and Henderson, Peter and Su, Yu and Liang, Percy and Narayanan, Arvind",
+        "year": "2025"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T103615Z/kapoor2025hal.html",
+      "sha256": "bf8257cf46f3fca723ad27da7262ae164e4cb6a7636562010f04663ae250d47a",
+      "file_size_bytes": 47047
+    },
+    {
+      "citation_key": "li2026contextbench",
+      "url": "https://arxiv.org/abs/2602.05892",
+      "final_url": "https://arxiv.org/abs/2602.05892",
+      "official_metadata": {
+        "title": "ContextBench: A Benchmark for Context Retrieval in Coding Agents",
+        "author": "Li, Han and Zhu, Letian and Zhang, Bohan and Feng, Rili and Wang, Jiaming and Pan, Yue and Barr, Earl T. and Sarro, Federica and Chu, Zhaoyang and Ye, He",
+        "year": "2026"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/li2026contextbench.html",
+      "sha256": "c1c06ab64dce9225e9766307840b33befc15e464f9c4718ad661160b4b205667",
+      "file_size_bytes": 43707
+    },
+    {
+      "citation_key": "malka2026docker",
+      "url": "https://arxiv.org/abs/2601.12811",
+      "final_url": "https://arxiv.org/abs/2601.12811",
+      "official_metadata": {
+        "title": "Docker Does Not Guarantee Reproducibility",
+        "author": "Malka, Julien and Zacchiroli, Stefano and Zimmermann, Théo",
+        "year": "2026"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/malka2026docker.html",
+      "sha256": "ba20ca52082ebd132d31c792afcd8eeebbd725521ffaf813907dd2f736923afa",
+      "file_size_bytes": 40764
+    },
+    {
+      "citation_key": "manybugs2015",
+      "url": "https://api.crossref.org/works/10.1109/tse.2015.2454513",
+      "final_url": "https://api.crossref.org/works/10.1109/tse.2015.2454513",
+      "official_metadata": {
+        "title": "The ManyBugs and IntroClass Benchmarks for Automated Repair of C Programs"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/manybugs2015.json",
+      "sha256": "ddc81f0141332de8bce7c6207201df0de4723807307029f46dbac973ba3a0ef7",
+      "file_size_bytes": 12744
+    },
+    {
+      "citation_key": "ocidescriptor",
+      "url": "https://raw.githubusercontent.com/opencontainers/image-spec/v1.1.0/descriptor.md",
+      "final_url": "https://raw.githubusercontent.com/opencontainers/image-spec/v1.1.0/descriptor.md",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/ocidescriptor.html",
+      "sha256": "7b36c6c0f60042ecb5ca15b3bb007279e8de3cd2cd3a6a3771b7b01251e858cc",
+      "file_size_bytes": 11914
+    },
+    {
+      "citation_key": "openhands",
+      "url": "https://openreview.net/forum?id=OJd3ayDDoF",
+      "final_url": "https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DOJd3ayDDoF",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/openhands.html",
+      "sha256": "e670ae4d153268cacbf767def16dff8011d430073a1fb3c210946c699a963c0b",
+      "file_size_bytes": 4787
+    },
+    {
+      "citation_key": "patchplausibility2015",
+      "url": "https://api.crossref.org/works/10.1145/2771783.2771791",
+      "final_url": "https://api.crossref.org/works/10.1145/2771783.2771791",
+      "official_metadata": {
+        "title": "An analysis of patch plausibility and correctness for generate-and-validate patch generation systems"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/patchplausibility2015.json",
+      "sha256": "50f7cb618151ffe6024430d435ea222467eeec36d8f563fc4b03f13311faa564",
+      "file_size_bytes": 12287
+    },
+    {
+      "citation_key": "petersen2015mapping",
+      "url": "https://api.crossref.org/works/10.1016/j.infsof.2015.03.007",
+      "final_url": "https://api.crossref.org/works/10.1016/j.infsof.2015.03.007",
+      "official_metadata": {
+        "title": "Guidelines for conducting systematic mapping studies in software engineering: An update",
+        "author": "Petersen, Kai and Vakkalanka, Sairam and Kuzniarz, Ludwik",
+        "year": "2015",
+        "journal": "Information and Software Technology"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/petersen2015mapping.json",
+      "sha256": "5896d25754b862debc4ec28af1c9be101f3e233a303f7787bc76e159fa05d466",
+      "file_size_bytes": 32334
+    },
+    {
+      "citation_key": "prov2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "final_url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/prov2013.html",
+      "sha256": "5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88",
+      "file_size_bytes": 271572
+    },
+    {
+      "citation_key": "provconstraints2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-constraints-20130430/",
+      "final_url": "https://www.w3.org/TR/2013/REC-prov-constraints-20130430/",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/provconstraints2013.html",
+      "sha256": "0e65d02339347af6f6e5744cb69a99cf56430e8fd9dd904ac476541634361287",
+      "file_size_bytes": 285333
+    },
+    {
+      "citation_key": "provo2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "final_url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/provo2013.html",
+      "sha256": "6b96671ab84faf12ce3f041aca12c3f93a6df2ed242348810743179a68e69555",
+      "file_size_bytes": 464179
+    },
+    {
+      "citation_key": "ralph2020standards",
+      "url": "https://arxiv.org/abs/2010.03525",
+      "final_url": "https://arxiv.org/abs/2010.03525",
+      "official_metadata": {
+        "title": "Empirical Standards for Software Engineering Research",
+        "author": "Ralph, Paul and Ali, Nauman bin and Baltes, Sebastian and Bianculli, Domenico and Diaz, Jessica and Dittrich, Yvonne and Ernst, Neil and Felderer, Michael and Feldt, Robert and Filieri, Antonio and de França, Breno Bernard Nicolau and Furia, Carlo Alberto and Gay, Greg and Gold, Nicolas and Graziotin, Daniel and He, Pinjia and Hoda, Rashina and Juristo, Natalia and Kitchenham, Barbara and Lenarduzzi, Valentina and Martínez, Jorge and Melegati, Jorge and Mendez, Daniel and Menzies, Tim and Molleri, Jefferson and Pfahl, Dietmar and Robbes, Romain and Russo, Daniel and Saarimäki, Nyyti and Sarro, Federica and Taibi, Davide and Siegmund, Janet and Spinellis, Diomidis and Staron, Miroslaw and Stol, Klaas and Storey, Margaret-Anne and Tamburri, Damian and Torchiano, Marco and Treude, Christoph and Turhan, Burak and Wang, Xiaofeng and Vegas, Sira",
+        "year": "2020"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/ralph2020standards.html",
+      "sha256": "34573ccdae27d90ee32020e1fe3f52e1954577cc0dd6f3eee2eb6bef8214f7e8",
+      "file_size_bytes": 47098
+    },
+    {
+      "citation_key": "reiter2024apr",
+      "url": "https://api.crossref.org/works/10.1145/3704997",
+      "final_url": "https://api.crossref.org/works/10.1145/3704997",
+      "official_metadata": {
+        "title": "Automated Program Repair: Emerging Trends Pose and Expose Problems for Benchmarks",
+        "author": "Renzullo, Joseph and Reiter, Pemma and Weimer, Westley and Forrest, Stephanie",
+        "year": "2025",
+        "journal": "ACM Computing Surveys"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T121555Z/reiter2024apr.json",
+      "sha256": "689736d0b066caae313865a077e380a2fbe9580325e1879c217493cf5b449d18",
+      "file_size_bytes": 54077
+    },
+    {
+      "citation_key": "reprocomputational2013",
+      "url": "https://api.crossref.org/works/10.1371/journal.pcbi.1003285",
+      "final_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1003285",
+      "official_metadata": {
+        "title": "Ten Simple Rules for Reproducible Computational Research"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T042035Z/reprocomputational2013.json",
+      "sha256": "227097b0c0e045fe680aaaac4a36d1e8287bc2f4ade83c9d39eb0fe848239bec",
+      "file_size_bytes": 9354
+    },
+    {
+      "citation_key": "siddiq2025repro",
+      "url": "https://arxiv.org/abs/2512.00651",
+      "final_url": "https://arxiv.org/abs/2512.00651",
+      "official_metadata": {
+        "title": "Large Language Models for Software Engineering: A Reproducibility Crisis",
+        "author": "Siddiq, Mohammed Latif and Islam-Gomes, Arvin and Sekerak, Natalie and Santos, Joanna C. S.",
+        "year": "2025"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/siddiq2025repro.html",
+      "sha256": "c88bc097510829be3547417e782a2390db5e3a0ee3e7623b4fd4c66099d23bbc",
+      "file_size_bytes": 43209
+    },
+    {
+      "citation_key": "smith2015overfitting",
+      "url": "https://api.crossref.org/works/10.1145/2786805.2786825",
+      "final_url": "https://api.crossref.org/works/10.1145/2786805.2786825",
+      "official_metadata": {
+        "title": "Is the cure worse than the disease? overfitting in automated program repair",
+        "author": "Smith, Edward K. and Barr, Earl T. and Le Goues, Claire and Brun, Yuriy",
+        "year": "2015",
+        "booktitle": "Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/smith2015overfitting.json",
+      "sha256": "7f69bb089fb6da495d78d5e26313a084a33762ed753ec0c325788e6a3e99608a",
+      "file_size_bytes": 12347
+    },
+    {
+      "citation_key": "swe_rebench",
+      "url": "https://arxiv.org/abs/2505.20411",
+      "final_url": "https://arxiv.org/abs/2505.20411",
+      "official_metadata": {
+        "title": "SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents",
+        "author": "Badertdinov, Ibragim and Golubev, Alexander and Nekrashevich, Maksim and Shevtsov, Anton and Karasik, Simon and Andriushchenko, Andrei and Trofimova, Maria and Litvintseva, Daria and Yangel, Boris",
+        "year": "2025"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/swe_rebench.html",
+      "sha256": "a5b4293fcad2c49611e27d8b8e47016aab559cf3780ff76476964f69244f7e13",
+      "file_size_bytes": 44166
+    },
+    {
+      "citation_key": "sweagent",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "final_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/sweagent.html",
+      "sha256": "1ea5979d078038327ff3ec75b23d1cbdbff2ce4f73ce28109a49473bedd6dcbf",
+      "file_size_bytes": 9999
+    },
+    {
+      "citation_key": "swebench",
+      "url": "https://openreview.net/forum?id=VTF8yNQM66",
+      "final_url": "https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DVTF8yNQM66",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T134929Z/swebench.html",
+      "sha256": "cd09a068776ee90df63733d7cf93ac695ba0b930968ff7880ed7a604da3f67c3",
+      "file_size_bytes": 4787
+    },
+    {
+      "citation_key": "swebenchlite",
+      "url": "https://www.swebench.com/lite.html",
+      "final_url": "https://www.swebench.com/lite.html",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/swebenchlite.html",
+      "sha256": "faec7b0f77cf03459d2381bab83af0634db0ecdc1ad184afca675ee377ed50c7",
+      "file_size_bytes": 19279
+    },
+    {
+      "citation_key": "swebenchverified",
+      "url": "https://www.swebench.com/verified.html",
+      "final_url": "https://www.swebench.com/verified.html",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261006T091546Z/swebenchverified.html",
+      "sha256": "f86f37a41661aa52906927257463f002fe31007eb1a76af5c45f6ecce40b0fc1",
+      "file_size_bytes": 18667
+    },
+    {
+      "citation_key": "torresarias2019intoto",
+      "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+      "final_url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+      "official_metadata": {},
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T103606Z/torresarias2019intoto.html",
+      "sha256": "6c204ffa3ac3a5c6b2cb03bc2b88c80539419a3cd8370f0b3dab3e457d778f79",
+      "file_size_bytes": 37850
+    },
+    {
+      "citation_key": "yang2023contamination",
+      "url": "https://arxiv.org/abs/2311.04850",
+      "final_url": "https://arxiv.org/abs/2311.04850",
+      "official_metadata": {
+        "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+        "author": "Yang, Shuo and Chiang, Wei-Lin and Zheng, Lianmin and Gonzalez, Joseph E. and Stoica, Ion",
+        "year": "2023"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/yang2023contamination.html",
+      "sha256": "4ca4cb94766b7d93cba61913c9779e6b28388dc1f6ac75cb69b557d5a949c964",
+      "file_size_bytes": 42992
+    },
+    {
+      "citation_key": "zheng2023code",
+      "url": "https://arxiv.org/abs/2311.10372",
+      "final_url": "https://arxiv.org/abs/2311.10372",
+      "official_metadata": {
+        "title": "A Survey of Large Language Models for Code: Evolution, Benchmarking, and Future Trends",
+        "author": "Zheng, Zibin and Ning, Kaiwen and Wang, Yanlin and Zhang, Jingwen and Zheng, Dewu and Ye, Mingxi and Chen, Jiachi",
+        "year": "2023"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261007T051220Z/zheng2023code.html",
+      "sha256": "39c7d8d609a3f736f38254878e6f1effcb7644c0da8e133738b26ef227596106",
+      "file_size_bytes": 44175
+    },
+    {
+      "citation_key": "zhu2025abc",
+      "url": "https://api.crossref.org/works/10.52202/085713-5547",
+      "final_url": "https://api.crossref.org/works/10.52202/085713-5547",
+      "official_metadata": {
+        "title": "Establishing Best Practices in Building Rigorous Agentic Benchmarks",
+        "author": "Zhu, Yuxuan and Jin, Tengjun and Pruksachatkun, Yada and Zhang, Andy and Liu, Shu and Cui, Sasha and Kapoor, Sayash and Longpre, Shayne and Meng, Kevin and Weiss, Rebecca and Barez, Fazl and Gupta, Rahul and Dhamala, Jwala and Merizian, Jacob and Giulianelli, Mario and Coppock, Harry and Ududec, Cozmin and Kellermann, Antony and Sekhon, Jasjeet and Steinhardt, Jacob and Schwettmann, Sarah and Narayanan, Arvind and Zaharia, Matei A and Stoica, Ion and Liang, Percy and Kang, Daniel",
+        "year": "2025",
+        "booktitle": "Advances in Neural Information Processing Systems 38"
+      },
+      "archive_status": "snapshot",
+      "metadata_status": "official_source_captured",
+      "file_path": "paper/data/papers/verification_20261203T103615Z/zhu2025abc.json",
+      "sha256": "d3120d272f050d39622cf6242d74fd7338089c3623096431bf9c240d3489fdb4",
+      "file_size_bytes": 5839
+    }
+  ],
+  "bib_sha256": "8060a41f70fa50496a080a5a3ebe4bd1c14663fe93d5d5d6f7adf58ba4c67bf6",
+  "tex_sha256": "a445feff0377f7b9503ceac3b5c1dc77b1b25055c80f6e14bca6e7ef9e3f89b2",
+  "metadata_changes": [],
+  "scope": "official_metadata_HTML_or_Crossref_snapshot; PDF archival is not asserted",
+  "generator_sha256": "b0e20c9d352c26ab4489f9c0b51ca237f05c3ca51cf1fd9e72f2b3e08f90d49f",
+  "binding_refresh": "offline; official capture paths and hashes preserved"
+}

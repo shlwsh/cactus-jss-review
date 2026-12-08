@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-03T10:40:28Z",
+  "source_path": "paper/data/admitted_retry_records.json",
+  "source_sha256": "cd8a1896c0e5ce63b05bab72df9343106a711b3f368ee7d27fd979fd523f21bc",
+  "total_records": 24,
+  "in_retained": 0,
+  "in_unavailable": 24
+}

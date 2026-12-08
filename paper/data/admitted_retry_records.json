@@ -1,0 +1,746 @@
+[
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "51dbaa48f16e97033b57d0a74669e957e09d82d56a5c24afff733d814e4bf47c",
+      "contract_sha256": "f9259c0d03dac3db09fd2f426752793847a5c3cd6da73b6ffb8983e159b0a337",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE30-FAILED-RETRY-20261002T034220Z",
+      "run_id": "RUN-20261002T045143Z-BA9F81E3",
+      "run_path": "experiments/runs/RUN-20261002T045143Z-BA9F81E3",
+      "source_commit": "040a75e3c1f35228e475d77a66a2721745668add",
+      "task_id": "astropy__astropy-6938"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T045143Z_BA9F81E3",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 1
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "ea22951e624804509085dc87cf9a539b9b662c444ef77c9dea4f9683d7ec3a24",
+      "contract_sha256": "f9259c0d03dac3db09fd2f426752793847a5c3cd6da73b6ffb8983e159b0a337",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE30-FAILED-RETRY-20261002T034220Z",
+      "run_id": "RUN-20261002T045450Z-A6C33A2D",
+      "run_path": "experiments/runs/RUN-20261002T045450Z-A6C33A2D",
+      "source_commit": "040a75e3c1f35228e475d77a66a2721745668add",
+      "task_id": "django__django-10914"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T045450Z_A6C33A2D",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "14fc34347470b0d50c19c9676dd17f8846b97723d04ea2700751ceb02ae3d5f9",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T054507Z-AD167F24",
+      "run_path": "experiments/runs/RUN-20261002T054507Z-AD167F24",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11019"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T054507Z_AD167F24",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "d49845fe8dc89da5cd534df8e7ef3b014b92596ff2c1ccccd59cbb4750e268ae",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T054652Z-D5C8B842",
+      "run_path": "experiments/runs/RUN-20261002T054652Z-D5C8B842",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11049"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T054652Z_D5C8B842",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 1
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "da4454dbb7250748457c80dee9ffbfa2b7b4d4317638936a219fb895b2fe40fc",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T054740Z-F4862DF1",
+      "run_path": "experiments/runs/RUN-20261002T054740Z-F4862DF1",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11179"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T054740Z_F4862DF1",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "d9432ae5359db65f993e43cee6f4be09da03cdfd67e46ef4da18daf6af3339ca",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055016Z-508A2B71",
+      "run_path": "experiments/runs/RUN-20261002T055016Z-508A2B71",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11630"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055016Z_508A2B71",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "135c0b531a3df6ec91a4c23910485d2ad27421968fa721e897aa017e4ed48877",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055219Z-735905CE",
+      "run_path": "experiments/runs/RUN-20261002T055219Z-735905CE",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11815"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055219Z_735905CE",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "dfd2d91e55dbcee7b9828547579c93325a87d9fdb3df7c2c90d8423ea138eb76",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055328Z-708D1C59",
+      "run_path": "experiments/runs/RUN-20261002T055328Z-708D1C59",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11848"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055328Z_708D1C59",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "e2bbe4e96fc2aec79821852c1ed22dee6751995067749a9070022a1bd415c669",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055440Z-574D2A35",
+      "run_path": "experiments/runs/RUN-20261002T055440Z-574D2A35",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11905"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055440Z_574D2A35",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "b083fbc54fe8d1bb9bbe7611cbcadd2ca17526df9ccc20fcb84d72642f9d7823",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055606Z-C603773A",
+      "run_path": "experiments/runs/RUN-20261002T055606Z-C603773A",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-11910"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055606Z_C603773A",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "1319c86acd41fda5d20a94f34f8e8b103248f2d7d2facd2424fb0bcbbce5563a",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055720Z-7C72165B",
+      "run_path": "experiments/runs/RUN-20261002T055720Z-7C72165B",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12184"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055720Z_7C72165B",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "924d891c2c98bad11ab07990ba0c28c526f35d0b348d1e32e097e9fa1dd2e583",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055844Z-E222C238",
+      "run_path": "experiments/runs/RUN-20261002T055844Z-E222C238",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12284"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055844Z_E222C238",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "c1cf4c84d6d4c7ea3c168a68d24daa6a0ac2c1b3f1fb3ec7622a2e74acb23f05",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T055953Z-4103F8E0",
+      "run_path": "experiments/runs/RUN-20261002T055953Z-4103F8E0",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12286"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T055953Z_4103F8E0",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "dae66d3d4aae5ef20c59c7a576693af2cf6e1b53590ca3b6ef3c4758dd9951aa",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060107Z-BC137900",
+      "run_path": "experiments/runs/RUN-20261002T060107Z-BC137900",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12308"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060107Z_BC137900",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "f65f0a8cb04206be9eea455562d41aecf2415ac27b316423c2f34939d0a9d19d",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060215Z-3ABD96FB",
+      "run_path": "experiments/runs/RUN-20261002T060215Z-3ABD96FB",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12453"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060215Z_3ABD96FB",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "b5d835a3949893ffdd45a546d07aafe5a7c1cf62167cbe379c171c6d81173c4a",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060356Z-4E9A3144",
+      "run_path": "experiments/runs/RUN-20261002T060356Z-4E9A3144",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12497"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060356Z_4E9A3144",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "ab1c7403aa741e5603ded3aea586d2b0dce9b284386b935bdaa56be7636431b4",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060528Z-B84CD386",
+      "run_path": "experiments/runs/RUN-20261002T060528Z-B84CD386",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12589"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060528Z_B84CD386",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "432e732459ae282a6288303677914a77faf37e8245f889591938ecd28ce917b9",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060740Z-83723C0A",
+      "run_path": "experiments/runs/RUN-20261002T060740Z-83723C0A",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12747"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060740Z_83723C0A",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "5ef42ecd0c07f244a830f016343063a606f5660806442eaea26b925b0915820d",
+      "contract_sha256": "093638a4b680b8daa723e72c4fc3b43eee2e7686157efe90ef7fa227c7a97450",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE26-RESUME-20261002T052853Z",
+      "run_id": "RUN-20261002T060856Z-F2568DE6",
+      "run_path": "experiments/runs/RUN-20261002T060856Z-F2568DE6",
+      "source_commit": "2b98838a2c5784c1f19b496ca4f4877f5296def8",
+      "task_id": "django__django-12856"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T060856Z_F2568DE6",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "6d33bea5d4d00790eff603da717320bb6e2a1f8ecf3ed84f0da013d29daf9ab0",
+      "contract_sha256": "99b384af69b0641457c859229961fc0dc7b890c5a5c8208d0788a4a00a516dcf",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE50-SERIAL-11001-R2-20261002T073519Z",
+      "run_id": "RUN-20261002T073547Z-C56CEE7A",
+      "run_path": "experiments/runs/RUN-20261002T073547Z-C56CEE7A",
+      "source_commit": "3f786e8b45b0b629f1a050a8d8ba79a63b93da91",
+      "task_id": "django__django-11001"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T073547Z_C56CEE7A",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "2d35c19507dce1278be68970f78cadbd0d9e82d2f10593eb36c6da9e3282eb18",
+      "contract_sha256": "98b3bbb128c69a7d2fbde6300af1708b72ee6d35cc60d212c2a047aa64533a06",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE50-SERIAL-11001-R3-20261002T074404Z",
+      "run_id": "RUN-20261002T074433Z-B50E03D4",
+      "run_path": "experiments/runs/RUN-20261002T074433Z-B50E03D4",
+      "source_commit": "a0d9a8c3d3571b5d6eb671358e7da536f55fab87",
+      "task_id": "django__django-11001"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T074433Z_B50E03D4",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 1
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "22937103ae1c57f49aba16bbf50b2d7ba606d90b9746bb4812276f4a92e728ef",
+      "contract_sha256": "23518c5b137078fbe3006659127ee287a691e8c3424387a49b8bcf904a65728e",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE50-SERIAL-11019-20261002T074823Z",
+      "run_id": "RUN-20261002T074858Z-B6318EB6",
+      "run_path": "experiments/runs/RUN-20261002T074858Z-B6318EB6",
+      "source_commit": "86b73f4b8e9f599ea09d965c4a41a302b923ad86",
+      "task_id": "django__django-11019"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T074858Z_B6318EB6",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "9c957d54f559fc678b18178c5954762d687ea7c530dcc9f6b93eff5938886409",
+      "contract_sha256": "6accbbca5d4b30397b3b33ba9a71ea60843bbb07224313fe45e35aa4b31b27db",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE50-SERIAL-11019-R3-20261002T080541Z",
+      "run_id": "RUN-20261002T080617Z-98E5B0BE",
+      "run_path": "experiments/runs/RUN-20261002T080617Z-98E5B0BE",
+      "source_commit": "cb6fdaee3a96dcb6754480244131c6a213434b77",
+      "task_id": "django__django-11019"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T080617Z_98E5B0BE",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  },
+  {
+    "evidence": {
+      "capture_mode": "observed",
+      "integrity_status": "verified",
+      "origin_type": "measured",
+      "reproducibility_status": "partial",
+      "statistics_status": "not_required",
+      "test_scope": "end_to_end"
+    },
+    "metric_id": "resolved",
+    "provenance": {
+      "bundle_tree_sha256": "8d92bdb5e7e646745e8288cb7a98b0b2814daacc62ac859ff7d33d35ede038bf",
+      "contract_sha256": "c203e51bd76b021ba6f6e1393752d99ac70c55f3f3983bad3a84620faedf1ba8",
+      "experiment_id": "EXP-CACTUS-SWEBENCH-LITE50-SERIAL-11019-R4-20261002T081239Z",
+      "run_id": "RUN-20261002T081312Z-3FB55D9A",
+      "run_path": "experiments/runs/RUN-20261002T081312Z-3FB55D9A",
+      "source_commit": "d3af1e9af72bd0ee6de75720db98e6684cdaa97b",
+      "task_id": "django__django-11019"
+    },
+    "publication": {
+      "claim_status": "supporting",
+      "policy_reasons": [],
+      "policy_version": "2.0"
+    },
+    "qualifier": "Failure-selected retry; descriptive supporting evidence; each RUN retained independently.",
+    "result_id": "RQ1_RETRY_RUN_20261002T081312Z_3FB55D9A",
+    "schema_version": "2.0",
+    "study_id": "MSCC-LITE50",
+    "unit": "indicator",
+    "value": 0
+  }
+]

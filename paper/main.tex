@@ -1,0 +1,306 @@
+\documentclass{style/emse-article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\input{generated/values/data_macros.tex}
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\makeatletter
+\setlength{\@fptop}{0pt} % data-lint: allow-next-line reason=float page top alignment
+\setlength{\@fpsep}{10pt} % data-lint: allow-next-line reason=float page separation
+\setlength{\@fpbot}{0pt plus 1fil} % data-lint: allow-next-line reason=float page bottom glue
+\renewcommand{\arraystretch}{0.92} % data-lint: allow-next-line reason=table layout spacing
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt} % data-lint: allow-next-line reason=float layout spacing
+\setlength{\floatsep}{7pt plus 2pt minus 2pt} % data-lint: allow-next-line reason=float layout spacing
+\setlength{\intextsep}{7pt plus 2pt minus 2pt} % data-lint: allow-next-line reason=float layout spacing
+\makeatother
+
+\title{Auditing What Coding-Agent Benchmarks Actually Test: Container Execution Witnesses and Forensics on SWE-bench}
+\author[1]{Zhao Daping\thanks{Email: \texttt{zdp@winning.com.cn}}} % data-lint: allow-next-line reason=author affiliation index
+\author[2]{Shi Honglei\thanks{Corresponding author. Ph.D. candidate, Taiyuan University of Technology. Email: \texttt{shihonglei0042@link.tyut.edu.cn}. ORCID: \mbox{0009-0009-7640-0303}.}} % data-lint: allow-next-line reason=author-confirmed ORCID metadata
+\affil[1]{Winning Health Technology Group Co., Ltd., No. 9, Lane 99, Shouyang Road, Jing'an District, Shanghai 200072, China} % data-lint: allow-next-line reason=postal metadata from prior author record
+\affil[2]{Taiyuan University of Technology, Yingxi Campus, No. 79, Yingze West Street, Wanbailin District, Taiyuan 030024, Shanxi, China} % data-lint: allow-next-line reason=author-confirmed postal metadata
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Context:} Coding-agent leaderboards credit a fix when summary and per-task reports agree, yet neither file identifies the patch or source tree tested inside the container.
+\textbf{Objective:} We specify the execution evidence needed to tie a test report to a submitted patch and measure how often public SWE-bench records break that link.
+\textbf{Method:} CACTUS models container evaluation as a three-stage POSIX file-tree transition ($T_{\text{base}}\to T_{\text{cand}}\to T_{\text{eval}}\to r$) across four witness tiers (\texttt{W0} unwitnessed through \texttt{W3} custodian-anchored) under three-valued admission rules. We evaluate CACTUS on internal archives, \DataValue{semantic.total_faults_s01_s09} controlled faults, \DataValue{v4mat.total} container boundary pairs, and a read-only audit of \DataValue{v4five.total_slots} hosted slots across SWE-bench Lite and Verified.
+\textbf{Results:} In one checked SWE-bench Lite submission (E01), \DataValue{v4five.sub.e01.t1} tasks marked \texttt{resolved=True} by both reports tested a different patch than published, lowering its supported bound from \DataValue{v4five.sub.e01.b3_lo} to \DataValue{v4five.sub.e01.v4_lo}. Across \DataValue{v4five.total_slots} slots, five-channel checks found \DataValue{v4five.total_anomalies} Type~I--IV anomalies, \DataValue{v4five.total_filemode_false} mode-blind containers, and \DataValue{v4five.total_stage2_reset} legitimate harness test resets that naive single-stage tree hashing falsely rejects whereas CACTUS admits with zero false rejections. CACTUS separated \DataValue{v4mat.v4_discriminated}/\DataValue{v4mat.total} boundary pairs at \DataValue{v4hook.median_ms}~ms median cost, and four distinct checkers agreed on all \DataValue{v4lad.portability_total}/\DataValue{v4lad.portability_total} cases.
+\textbf{Conclusions:} Recording three-stage container trees alongside test reports exposes silent patch swaps without penalizing legitimate harness test resets.
+\end{abstract}
+
+\emsekeywords{software engineering agents; benchmark validity; execution witnesses; provenance verification; SWE-bench; reproducibility}
+
+\section{Introduction}
+\label{sec:intro}
+On the official \texttt{checked: true} SWE-bench Lite leaderboard, OpenHands CodeAct~2.1 (E01) receives credit for fixing \codeid{django\_\_django-11099}. Both the leaderboard summary (\codeid{results.json}) and the per-task report (\codeid{report.json}) record \texttt{resolved=True}. Yet comparing the published prediction (\codeid{all\_preds.jsonl}) with the patch mounted inside the evaluation container (\codeid{logs/django\_\_django-11099/patch.diff}) reveals two different patches: \DataValue{v4five.e01_11099_pred_bytes}~bytes published versus \DataValue{v4five.e01_11099_patch_bytes}~bytes tested, with distinct digests even after whitespace normalization. The container's own logged \codeid{git diff} matches \codeid{patch.diff}, confirming that the container tested the smaller patch rather than the published prediction. Because neither report identifies the tested code, both the leaderboard and report-level score bounds count this task as verified. Across E01, \DataValue{v4five.sub.e01.t1} tasks share the same silent discrepancy, lowering its supported score bound from \DataValue{v4five.sub.e01.b3_lo} to \DataValue{v4five.sub.e01.v4_lo} (\DataValue{v4five.sub.e01.delta_pp} of the benchmark).
+
+A second gap appears at the study-protocol level. In our own retained historical runs, every intact archive with a valid evaluation report passed file-checksum verification. However, the driver recorded at the stated Git commit differed from the driver specified in the study contract. Checksums showed that each archive was intact, not that the run followed the stated protocol.
+
+CACTUS defines when a benchmark attempt can support a reported score. During evaluation, a lightweight collector records a \emph{witness} that binds the base tree, the applied candidate patch, the test-overlaid tree, and the resulting report, including POSIX file permissions and symbolic links. Separating the post-candidate tree from the post-overlay tree is essential in repository benchmarks: agents routinely edit test files during local debugging before the harness resets those paths with \codeid{git checkout}. A naive single-stage tree hash rejects those legitimate fixes, whereas a three-stage witness admits them while still flagging patches whose edits vanish completely under the reset. An admission checker evaluates each bundle under three-valued rules: confirmed conflicts exclude a run, while missing evidence leaves it undecided and widens the score interval. Because deterministic checkers applying the same rules to the same inputs must agree, we measure both what each added evidence channel detects and whether the witness specification transfers across four distinct checker implementations.
+
+We address four research questions:
+\begin{itemize}
+    \item \textbf{RQ1.} Which internal runs satisfy their frozen study protocol, and how do missing archives constrain historical exclusion estimates?
+    \item \textbf{RQ2.} Can a three-stage POSIX file-tree witness separate changes to the tested code, permissions, and test overlays from harmless formatting differences?
+    \item \textbf{RQ3.} Which failure classes become detectable at each step of the evidence horizon, and do independent checker architectures agree when given the same witnesses?
+    \item \textbf{RQ4.} How often do hosted SWE-bench Lite and Verified records exhibit patch swaps, summary drift, or test-overlay anomalies, and how do these affect supported score bounds?
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{What a passing repair establishes.}
+Repository benchmarks move code generation from standalone functions to multi-file issues in real projects~\citep{arxiv210703374,swebench,hou2024llmse,zheng2023code}. Coding agents vary in how they search repositories, synthesize edits, and invoke tools~\citep{sweagent,agentless,openhands,arxiv240405427,arxiv230912499,li2026contextbench,agentretrievalbench2026}. Prior studies show that incomplete tests, patch overfitting, data leakage, and benchmark drift can inflate apparent repair rates~\citep{defects4j2014,manybugs2015,patchplausibility2015,smith2015overfitting,ceka2026apr,swebenchlite,swebenchverified,arxiv250916941,swe_rebench,reiter2024apr,yang2023contamination}. For instance, \citet{icse2026patch} find that patches passing SWE-bench tests often fail stronger behavioral checks. Our question comes one step earlier. Before asking whether a test suite is adequate, a reader needs to know whether those tests ran on the published patch.
+
+\paragraph{Evaluation harnesses and score intervals.}
+Frameworks such as AgentBench, ABC, and HAL standardize task execution, cost tracking, and trace logging~\citep{agentbench,arxiv240113178,zhu2025abc,kapoor2025hal}. Closest to our score intervals, \citet{gao2026evidencebounds} use a three-state checklist to separate supported, failed, and unverified outcomes. Record-level checklists, however, treat agreement between a summary file and a per-task report as sufficient to establish the lower bound $\underline{R}^{\text{rep}}$. Our public audit shows that summary and task reports can agree while the published patch and the container-tested patch differ, which requires execution witnesses to obtain an uncontaminated lower bound $\underline{R}^{\text{exec}}$.
+
+\paragraph{Artifact provenance and supply-chain verification.}
+W3C PROV models relationships among artifacts and the activities that create them~\citep{prov2013,provo2013,provconstraints2013}, and \emph{in-toto} chains raw material and product digests across build steps~\citep{torresarias2019intoto}. Container image digests and reproducibility standards likewise pin software environments~\citep{ocidescriptor,malka2026docker,fair2016,reprocomputational2013,goodenough2017,arxiv240512132,siddiq2025repro,acmartifacts}. Recent work such as \href{https://arxiv.org/abs/2610.21177}{AgentEval} checks agent evaluation artifacts against declared contracts. Raw file-byte chains, however, reject benign diff preambles while missing repository-specific patch semantics, including base-tree differences, fuzzy patch offsets, POSIX permission bits, and Stage-2 harness test resets. We test our witness rules through controlled fault injection~\citep{jia2011mutation} and organize public discrepancies following empirical taxonomy guidelines~\citep{ralph2020standards,petersen2015mapping}.
+
+\section{Method}
+\label{sec:method}
+CACTUS checks each evaluation attempt before admitting it into a cohort score, combining three-valued protocol admission with a three-stage container execution witness. We distinguish the full framework (\texttt{CACTUS}) from our earlier frozen baseline (\texttt{CACTUS-v1}), which lacked patch witnesses and canonical image-set projection.
+
+\subsection{Three-Valued Admission and Score Bounds}
+\label{sec:algebra}
+For an attempt $x$, CACTUS first checks bundle integrity $I(x)$ against the manifest and SHA-256 checksums. It then evaluates protocol predicates $p_1(x),\ldots,p_m(x)$ over the three-valued Kleene lattice
+\[
+\mathcal{V}_3 = \bigl\{\text{REJECT} < \text{UNKNOWN} < \text{ADMIT}\bigr\}.
+\]
+Decisions combine via strong Kleene conjunction, $a(x) = \min\{I(x), p_1(x), \ldots, p_m(x)\}$. A confirmed conflict (\texttt{REJECT}) overrides missing evidence (\texttt{UNKNOWN}), while an undecided required check prevents admission.
+
+Contracts sometimes list the same evaluator image more than once. To avoid rejecting redundant declarations, CACTUS collects all matching lowercase \texttt{(repository, digest)} pairs for the task into a canonical set $\pi(E)$. Missing observations, unmatched tasks, or malformed digests return \texttt{UNKNOWN}. Conflicting entries ($|\pi(E)| > 1$) or disagreement with the observed container digest return \texttt{REJECT}, and a single matching entity returns \texttt{ADMIT}. % data-lint: allow-next-line reason=symbolic set cardinality condition
+
+For a cohort of $N$ slots with official outcomes $y_i \in \{0, 1, \bot\}$, the supported resolved counts lie between
+\[
+\underline{R} = \sum_{i:\, a_i = \text{ADMIT} \land y_i = 1} 1,
+\qquad
+\overline{R} = \underline{R} + \sum_{i:\, a_i = \text{UNKNOWN} \land y_i \neq 0} 1.
+\]
+When two submissions have overlapping intervals $[\underline{R}, \overline{R}]$, the available evidence does not establish a strict order between them. If a report-level check (\texttt{B3}) admits a silently swapped patch that \texttt{CACTUS} rejects, the report-level lower bound overstates the supported score by $\Delta\underline{R} = \underline{R}^{\text{rep}} - \underline{R}^{\text{exec}} \ge 0$.
+
+\subsection{Three-Stage Container Execution Witnesses}
+\label{sec:admission-semantics}
+Multiple attempts on the same issue share one task identifier. Inside a repository benchmark container, evaluation moves through three source-tree states before producing a report (Figure~\ref{fig:three-stage}):
+\[
+T_{\text{base}}
+\xrightarrow{\text{apply}(p_{\text{cand}},\,\mu)}
+T_{\text{cand}}
+\xrightarrow{\text{overlay}(p_{\text{test}})}
+T_{\text{eval}}
+\xrightarrow{\text{exec}(E)}
+r.
+\]
+The container starts from the pinned checkout $T_{\text{base}}$ and applies candidate patch $p_{\text{cand}}$ under operator $\mu$ (\codeid{git-apply-strict}, \codeid{git-apply-reject}, or \codeid{gnu-patch-fuzz5}) to form $T_{\text{cand}}$. Next, the harness resets benchmark test files via \codeid{git checkout} and applies the official test patch $p_{\text{test}}$, yielding the tested tree $T_{\text{eval}}$ and the overwritten path intersection $\Delta_{\text{test\_overlay}} = \text{paths}(p_{\text{cand}}) \cap \text{paths}(p_{\text{test}})$. Running test suite $E$ on $T_{\text{eval}}$ produces report $r$ with digest $h(r)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/output/fig_three_stage_forensics.pdf}
+\caption{Three-stage container execution witness ($T_{\text{base}} \to T_{\text{cand}} \to T_{\text{eval}} \to r$), witness assurance tiers (\texttt{W0}--\texttt{W3}), and forensic contrast illustrating why report-level checks (\texttt{B3}) miss Type~I silent swaps while naive single-stage tree hashing (\texttt{W2-1stage}) falsely rejects legitimate Stage-2 harness test resets.}
+\label{fig:three-stage}
+\end{figure}
+
+Separating Stage~1 ($T_{\text{cand}}$) from Stage~2 ($T_{\text{eval}}$) distinguishes normal benchmark isolation from execution degradation. When an agent edits both production code and a test file (for example, to reproduce a bug locally), the harness's \codeid{git checkout} resets only the test file while production edits survive into $T_{\text{eval}}$; CACTUS records $\Delta_{\text{test\_overlay}}$ and admits the run. By contrast, if a candidate patch edits \emph{only} test paths erased by the reset (leaving zero surviving production edits) or relies on a fuzzy fallback (\codeid{gnu-patch-fuzz5}), CACTUS flags the slot as Type~IV degradation (\texttt{UNKNOWN} when credited as resolved).
+
+\paragraph{POSIX mode-aware tree digests.}
+Hashing file bytes alone misses executable permission changes and symbolic links. In our public audit, \DataValue{v4five.total_filemode_false} SWE-agent containers ran \texttt{git -c core.fileMode=false diff}, which omits mode changes from logged diffs. CACTUS therefore hashes sorted repository-relative entries with their POSIX modes:
+\[
+H_{\text{posix}}(T) = \text{SHA256}\Bigl(\bigoplus_{f \in \text{sort}(T)} \bigl(f \parallel \texttt{0x00} \parallel m_f \parallel \texttt{0x00} \parallel k_f \parallel \texttt{0x00} \parallel |b_f| \parallel \texttt{0x00} \parallel b_f \parallel \texttt{0x00}\bigr)\Bigr), % data-lint: allow-next-line reason=null-byte delimiter in hash definition
+\]
+where $m_f \in \{\texttt{100644}, \texttt{100755}, \texttt{120000}\}$ records regular, executable, and symlink modes, $k_f \in \{\texttt{file}, \texttt{symlink}\}$, and $b_f$ stores exact file or link-target bytes.
+
+\paragraph{Witness assurance tiers (\texttt{W0}--\texttt{W3}).}
+To separate patch identity from a verified evaluation tree, CACTUS assigns each attempt to one of four tiers:
+\begin{itemize}
+    \item \textbf{Tier W0 (Unwitnessed):} No patch or tree witness is present. Strict mode returns \texttt{UNKNOWN}; audit mode admits legacy archives with an explicit audit note.
+    \item \textbf{Tier W1 (Patch-digest):} Only transport-normalized patch digests match, stripping non-diff preambles and trailing blank lines while preserving every byte inside diff hunks. Under tree-strict verification, \texttt{W1} returns \texttt{UNKNOWN} because the evaluated tree remains open; under patch-compatibility mode, it admits with a patch-only audit tag.
+    \item \textbf{Tier W2 (Three-stage POSIX):} A schema v3.0 witness binds $(H_{\text{posix}}(T_{\text{base}}),\allowbreak \mu,\allowbreak p_{\text{cand}},\allowbreak H_{\text{posix}}(T_{\text{cand}}),\allowbreak H_{\text{posix}}(T_{\text{eval}}),\allowbreak \Delta_{\text{test\_overlay}},\allowbreak h(r))$ under a joint digest. Any mismatch in base tree, apply operator, candidate tree, evaluated tree, or report digest returns \texttt{REJECT}.
+    \item \textbf{Tier W3 (Custodian-anchored):} A \texttt{W2} witness whose joint digest matches an external custodian record, preventing post-hoc local re-signing of both bundle and witness.
+\end{itemize}
+
+Table~\ref{tab:predicates} summarizes all seven admission check families.
+
+\begin{table}[htbp]
+\centering
+\caption{Admission check families and required evidence in CACTUS.}
+\label{tab:predicates}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}} % data-lint: allow-next-line reason=column width
+\toprule
+Check family & Evidence inspected and three-valued rule\\
+\midrule
+Bundle integrity & Match file inventory and SHA-256 checksums against \codeid{run\_manifest.json}.\\
+Contract \& approval & Match frozen bundle contract and custodian authorization digest.\\
+Execution \& source & Match experiment ID, Git commit, clean-tree flag, and retained driver/derivation source bytes.\\
+Task \& report & Require matching task IDs across manifest, config, raw result, valid official report, and unified diff.\\
+Three-stage witness & Check \texttt{W0}--\texttt{W3}: base tree, operator $\mu$, POSIX trees $T_{\text{cand}}$ and $T_{\text{eval}}$, $\Delta_{\text{test\_overlay}}$, report digest, and custodian anchor.\\
+Usage \& environment & Reconcile token/spend records with frozen price card; require measured origin and observed environment.\\
+Model \& evaluator & Match declared model version and canonical image set $\pi(E)$ against observed container digest.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evidence Horizons and Checker Portability}
+\label{sec:ledger}
+Checkers that apply the same deterministic rules to the same inputs necessarily produce the same verdicts. We therefore separate two comparisons. First, a \DataValue{v4lad.rungs_count}-rung \textbf{Information-Horizon Ladder} orders configurations by the evidence they inspect: \texttt{B0} (official report + integrity), \texttt{B1} (+ Git driver digest), \texttt{B2} (raw-byte \emph{in-toto} chain), \texttt{B3} (Gao--Zhou report-level bounds), \texttt{W1} (patch-digest witness), \texttt{W2-1stage} (naive single-stage byte tree without Stage-2 overlay modeling), and \texttt{CACTUS} (three-stage POSIX witness and five-channel checks). Second, a \textbf{Specification Portability} test supplies identical CACTUS witness primitives across \DataValue{v4lad.portability_total} cases (\DataValue{v4lad.portability_internal} internal records plus all \DataValue{v4lad.portability_boundary} paired container boundary cases) to four distinct checker structures: \texttt{CACTUS}, \texttt{B2+} (\emph{in-toto} step layout), \texttt{B3+} (six-domain checklist), and \texttt{B4} (AgentEval-style artifact graph). Every checker runs blind on objective primitives without fault labels or placeholders.
+
+\section{Study Design}
+\label{sec:governance}
+We keep four evaluation denominators strictly separate:
+\begin{enumerate}
+    \item \textbf{Internal Archives (RQ1):} \DataValue{audit.checked} historical attempts across \DataValue{audit.contracts} contracts (\DataValue{readmit.retained} retained complete bundles and \DataValue{readmit.unavailable} unavailable originals); \DataValue{confirm.planned} prospective confirmation slots (\DataValue{confirm.astropy_slots} Astropy, \DataValue{confirm.django_slots} Django) across two contract phases using DeepSeek~V4.1~Flash and SWE-bench evaluator~5.0.2; and \DataValue{repeat12.planned} Repeat-12 slots containing duplicate equivalent image entries recorded before patch witnesses were introduced. % data-lint: allow-next-line reason=model and evaluator version identifiers
+    \item \textbf{Controlled Faults and Container Boundary Pairs (RQ2):} From \DataValue{semantic.seeds} witnessed confirmation seeds, we generate \DataValue{semantic.total_faults_s01_s09} resealed faults (S01--S09, including same-task patch swaps), \DataValue{v2suite.n01_hunk_whitespace_total} hunk-whitespace edits (N01), and \DataValue{v2suite.benign_n01_n03_total} benign variations (diff preambles, reordered JSON keys, duplicate equivalent images). We also construct \DataValue{v4mat.total} paired container boundary cases (P1--P7) covering \texttt{W1} tree omission, distinct base trees, \texttt{git-apply-strict} versus \texttt{gnu-patch-fuzz5}, POSIX mode changes (\texttt{100644}$\to$\texttt{100755}), symlinks (\texttt{120000}), Stage-2 test-patch overlays, and \texttt{W3} custodian anchors.
+    \item \textbf{Public SWE-bench Audits (RQ3--RQ4):} At pinned commit \codeid{swe-bench/experiments@40f164d5}, we first inspect metadata observability across \DataValue{pubeco.submissions_count} SWE-bench Lite submissions from \DataValue{pubeco.distinct_maintainers_count} maintainers (\DataValue{pubeco.total_observations} slots, Tier~L hosted and Tier~U unhosted). We then run a read-only five-channel audit across \DataValue{v4five.total_submissions} hosted Tier-L submissions (\DataValue{v4five.total_checked_true} marked \texttt{checked: true}): all \DataValue{v4five.lite.submissions_count} Lite Tier-L entries ($\times \DataValue{pubeco.tasks_per_submission} = \DataValue{v4five.lite.total_slots}$ slots) and \DataValue{v4five.ver.submissions_count} cross-maintainer Verified Tier-L entries ($\times \DataValue{v4five.ver.tasks_per_sub} = \DataValue{v4five.ver.total_slots}$ slots), giving \DataValue{v4five.total_slots} slots (\DataValue{v4five.total_report_200} hosted task logs). Candidate apply operators are parsed strictly from \codeid{run\_instance.log} (never from the golden test-patch command in \codeid{test\_output.txt}), and container \codeid{git diff} outputs are hashed in memory against \codeid{logs/<id>/patch.diff}. Zero third-party patch text is saved or redistributed.
+    \item \textbf{Collector Overhead Benchmark:} We time \codeid{swebench\_witness\_hook.py} across \DataValue{v4hook.profiles_count} working-tree sizes (up to 154 files with executables and symlinks, \DataValue{v4hook.iterations} runs per size). % data-lint: allow-next-line reason=benchmark profile file count
+\end{enumerate}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Protocol Admission on Internal Archives}
+\label{sec:rq1}
+In the retained historical archive, official reports marked \DataValue{readmit.evaluator_valid_resolved} of \DataValue{readmit.evaluator_valid} valid evaluations as resolved. All \DataValue{readmit.evaluator_valid} came from contract R10, whose declared driver digest differed from the driver at its recorded Git revision. Policy~B and CACTUS therefore excluded every retained valid run (Table~\ref{tab:confirmation}). Because all \DataValue{grid.ledger_unavailable} runs admitted by the original ledger belong to the \DataValue{readmit.unavailable} unavailable archives (Table~\ref{tab:retention-grid}), the \DataValue{audit.checked} historical attempts admit between \DataValue{bound.excl_min} and \DataValue{bound.excl_max} driver-related exclusions. Removing R10 leaves zero retained evaluator-valid runs, so no historical exclusion rate can be estimated outside R10. % data-lint: allow-next-line reason=contract identifier R10
+
+In the prospective cohort, \DataValue{confirm.evaluator_valid} of \DataValue{confirm.planned} slots produced valid evaluations (\DataValue{confirm.resolved} resolved), and all \DataValue{confirm.evaluator_valid} passed Policy~B and CACTUS. On Repeat-12, frozen \texttt{CACTUS-v1} rejected all \DataValue{repeat12.evaluator_valid} valid runs because the contract listed the same image digest twice. Canonical set projection in \texttt{CACTUS} admitted all \DataValue{base.c_v2.repeat12_audit_admitted} in audit mode, while strict mode marked all \DataValue{base.c_v2.repeat12_strict_unknown} as \texttt{UNKNOWN} due to missing patch witnesses.
+
+\begin{table}[htbp]
+\centering
+\caption{Internal cohorts under Policies A, B, CACTUS-v1, and CACTUS. CACTUS uses witnessed controls on prospective confirmation and audit mode on Repeat-12. Dashes indicate unavailable archives.}
+\label{tab:confirmation}
+\input{generated/values/table_confirmation.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Historical attempts by archive availability and driver-source agreement.}
+\label{tab:retention-grid}
+\input{generated/values/table_retention_2x2.tex}
+\end{table}
+
+\subsection{RQ2: Witness Discrimination and POSIX Boundary Cases}
+\label{sec:fault-validation}
+On controlled record mutations (Table~\ref{tab:t07-operators}, Part~A), \texttt{CACTUS-v1} caught all \DataValue{semantic.s01_s08_rejected}/\DataValue{semantic.s01_s08_total} metadata and protocol faults (S01--S08) but missed all \DataValue{v2suite.s09_total} same-task patch substitutions (\texttt{S09}), whereas \texttt{CACTUS} rejected \DataValue{v2suite.s09_detected_policy_c_v2}/\DataValue{v2suite.s09_total}. Adding trailing spaces inside edited lines (\texttt{N01}) altered the resulting files in all \DataValue{v2suite.n01_hunk_whitespace_total} cases; whitespace-stripping patch hashes treated every pair as identical, whereas post-apply tree comparison rejected all \DataValue{v2suite.n01_hunk_whitespace_v2_with_tree_rejected} when given the base tree and returned \texttt{UNKNOWN} on all \DataValue{v2suite.n01_hunk_whitespace_v2_without_tree_unknown} without it. Across \DataValue{v2suite.benign_n01_n03_total} benign variations in diff headers, JSON key order, and duplicate image entries, \texttt{CACTUS} made \DataValue{v2suite.benign_n01_n03_v2_false_rejections} false rejections.
+
+Table~\ref{tab:t07-operators} (Part~B) details all \DataValue{v4mat.total} paired container boundary cases (P1--P7). Patch-digest witnesses (\texttt{W1}) missed \DataValue{v4mat.w1_missed}/\DataValue{v4mat.total} pairs, and single-stage byte-only tree digests (\texttt{W2-1stage}) missed \DataValue{v4mat.legacy_byte_blind}/\DataValue{v4mat.total} pairs: executable mode changes (\texttt{P4}), symlink target changes (\texttt{P5}), and Stage-2 test-patch overlays (\texttt{P6}). \texttt{CACTUS} separated all \DataValue{v4mat.v4_discriminated}/\DataValue{v4mat.total} pairs, marking \texttt{W1}-only bundles as \texttt{UNKNOWN} under tree-strict verification and admitting \texttt{W3} bundles when the external custodian digest matched.
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled fault detection across \DataValue{semantic.seeds} witnessed seeds (Part~A) and paired container boundary counterexamples P1--P7 (Part~B).}
+\label{tab:t07-operators}
+\input{generated/values/table_t07_operators.tex}
+\end{table}
+
+\subsection{RQ3: Evidence Horizons and Checker Portability}
+\label{sec:baselines}
+Table~\ref{tab:horizon-ladder} (Part~A) traces detection capability and false-rejection risk across the \DataValue{v4lad.rungs_count} evidence rungs. Adding the Git driver check (\texttt{B1}) catches all \DataValue{readmit.evaluator_valid} R10 driver conflicts. Raw-byte \emph{in-toto} chaining (\texttt{B2}) detects \DataValue{v4lad.b2.faults_117}/\DataValue{semantic.total_faults_s01_s09} controlled faults but falsely rejects \DataValue{v4lad.b2.benign_fr_39}/\DataValue{v2suite.benign_n01_n03_total} benign variations. Report-level bounds (\texttt{B3}) flag explicit summary-report conflicts yet miss all \DataValue{v4five.total_type_i} silent public patch swaps, leaving E01 credited with \DataValue{v4lad.b3.e01_credited} resolved tasks. Comparing candidate and container patch digests (\texttt{W1}) catches all \DataValue{v4lad.w1.public_type_i_caught} silent swaps (lowering E01 to \DataValue{v4lad.w1.e01_credited}) but misses all \DataValue{v4mat.total} container boundary pairs and all \DataValue{v4five.total_type_iv} public Type~IV degradations. A naive single-stage byte tree (\texttt{W2-1stage}) catches \DataValue{v4lad.w2_1stage.boundary_7}/\DataValue{v4mat.total} boundary pairs and all Type~I and Type~IV anomalies, but it falsely rejects all \DataValue{v4lad.w2_1stage.wild_stage2_fr} legitimate Stage-2 harness test resets in the public cohort (including \DataValue{v4five.sub.e06.s2_reset_res} resolved fixes in E06, dropping E06 from \DataValue{v4five.sub.e06.v4_lo} to \DataValue{v4five.sub.e06.w2_1s_lo}). \texttt{CACTUS} resolves this tradeoff: it detects \DataValue{v4lad.cactus.faults_117}/\DataValue{semantic.total_faults_s01_s09} faults, \DataValue{v4lad.cactus.boundary_7}/\DataValue{v4mat.total} boundary pairs, \DataValue{v4lad.cactus.public_type_i_caught}/\DataValue{v4five.total_type_i} Type~I swaps, and \DataValue{v4lad.cactus.public_type_iv_caught}/\DataValue{v4five.total_type_iv} Type~IV degradations with \DataValue{v4lad.cactus.benign_fr_39} benign and \DataValue{v4lad.cactus.wild_stage2_fr} wild Stage-2 false rejections.
+
+Part~B of Table~\ref{tab:horizon-ladder} evaluates specification portability. When \texttt{B2+}, \texttt{B3+}, and \texttt{B4} receive the same CACTUS witness primitives, all four checker architectures produce identical decisions across all \DataValue{v4lad.portability_total} formally verified cases (\DataValue{v4lad.portability_internal} internal records plus all \DataValue{v4lad.portability_boundary} paired container boundary cases, \DataValue{v4lad.portability_mismatches} disagreements). Bundle verification took a median of \DataValue{v2suite.v2_median_ms}~ms.
+
+\begin{table}[htbp]
+\centering
+\caption{Seven-rung Information-Horizon Ladder across internal, boundary, and public cohorts (Part~A), and Cross-Engine Portability across \DataValue{v4lad.portability_total} cases under shared witness inputs (Part~B). Wild~FR counts false rejections on legitimate public Stage-2 test resets; E01~Cred.\ gives the resolved tasks credited to E01 under each method.}
+\label{tab:horizon-ladder}
+\input{generated/values/table_v4_horizon_ladder.tex}
+\end{table}
+
+\subsection{RQ4: Five-Channel Forensics on Public SWE-bench Submissions}
+\label{sec:ecosystem}
+At the repository metadata level (Table~\ref{tab:public-ecosystem}), none of the \DataValue{pubeco.submissions_count} SWE-bench Lite submissions provided all four provenance anchors (\DataValue{pubeco.anchor_cells_probed_absent} absent and \DataValue{pubeco.anchor_cells_channel_unobservable} unobservable across \DataValue{pubeco.anchor_cells_total} submission-anchor cells).
+
+\begin{table}[htbp]
+\centering
+\caption{Public SWE-bench Lite metadata observability across \DataValue{pubeco.submissions_count} submissions (\DataValue{pubeco.distinct_maintainers_count} maintainers, \DataValue{pubeco.total_observations} slots). P/A/U counts provenance anchors present, absent, or unobservable.}
+\label{tab:public-ecosystem}
+\input{generated/values/table_public_ecosystem.tex}
+\end{table}
+
+Inspecting all five hosted channels across \DataValue{v4five.total_slots} slots (\DataValue{v4five.lite.total_slots} Lite Tier~L and \DataValue{v4five.ver.total_slots} Verified Tier~L; Table~\ref{tab:five-channel} and Figure~\ref{fig:public-bounds}) yields \DataValue{v4five.total_anomalies} genuine Type~I--IV anomalies alongside \DataValue{v4five.total_stage2_reset} legitimate Stage-2 harness test resets:
+\begin{itemize}
+    \item \textbf{Type~I (Silent Same-Task Patch Swap):} In officially checked Lite submission E01 (OpenHands CodeAct~2.1), \DataValue{v4five.sub.e01.t1} tasks have \texttt{resolved=True} in both \codeid{results.json} and \codeid{report.json} while \codeid{all\_preds.jsonl} and \codeid{logs/<id>/patch.diff} differ. Excluding these silent swaps lowers E01's supported bound from \DataValue{v4five.sub.e01.b3_lo} to \DataValue{v4five.sub.e01.v4_lo} ($\Delta\underline{R}=\DataValue{v4five.sub.e01.delta}$, or \DataValue{v4five.sub.e01.delta_pp}).
+    \item \textbf{Type~II (Conflict Patch Swap):} All \DataValue{v4five.sub.e01.t2} summary-report conflicts in E01 also carry different candidate and container patches (together with \DataValue{v4five.sub.e01.unres_swap} unresolved mismatches, \DataValue{v4five.lite.total_swaps}/\DataValue{pubeco.tasks_per_submission} tasks in E01 have mismatched patches), indicating cross-run file mixing rather than an aggregation typo.
+    \item \textbf{Type~III (Summary Ledger Drift):} \DataValue{v4five.lite.type_iii} Lite conflicts (E04) and \DataValue{v4five.ver.type_iii} Verified conflicts (\DataValue{v4five.sub.v03.t3} in V03, \DataValue{v4five.sub.v05.t3} in V05) have identical candidate and container patches, pointing to summary-file drift alone.
+    \item \textbf{Type~IV Degradation vs.\ Legitimate Stage-2 Test Resets:} In \DataValue{v4five.total_stage2_reset} slots (\DataValue{v4five.lite.stage2_reset} Lite and \DataValue{v4five.ver.stage2_reset} Verified; \DataValue{v4five.total_stage2_reset_res} resolved, including \DataValue{v4five.sub.e06.s2_reset_res} in Moatless Tools E06), the candidate patch edited a test file that the harness reset via \codeid{git checkout} while production edits survived into $T_{\text{eval}}$; CACTUS admits all \DataValue{v4five.total_stage2_reset}. Only \DataValue{v4five.total_type_iv} slots (\DataValue{v4five.sub.e03.t4} in E03, \DataValue{v4five.sub.e06.t4} in E06, \DataValue{v4five.sub.v04.t4} in V04) had candidate edits touching solely reset test files (true Type~IV degradation, none credited as resolved).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/output/fig_public_bounds_and_ladder.pdf}
+\caption{(a) Supported resolved-rate intervals across all \DataValue{v4five.total_submissions} hosted SWE-bench Lite ($n=\DataValue{pubeco.tasks_per_submission}$) and Verified ($n=\DataValue{v4five.ver.tasks_per_sub}$) submissions, contrasting report-level bounds (\texttt{B3}), three-stage execution bounds (\texttt{CACTUS}), and naive single-stage false drops (\texttt{W2-1stage}). (b) Detection coverage and false-rejection counts across the \DataValue{v4lad.rungs_count}-rung evidence horizon.}
+\label{fig:public-bounds}
+\end{figure}
+
+Channel-level forensics also expose two observability gaps in current SWE-bench logs. First, \DataValue{v4five.sub.e04.filemode_false} Lite (E04) and \DataValue{v4five.sub.v03.filemode_false} Verified (V03) SWE-agent containers ran \texttt{git -c core.fileMode=false diff}, hiding permission changes, while \codeid{run\_instance.log} was hosted only for E04 (\DataValue{v4five.total_run_log_200}/\DataValue{v4five.total_slots} slots, all strict \codeid{git apply}), leaving candidate apply operators unlogged across \DataValue{v4five.total_apply_unlogged} slots. Second, hashing the in-container \codeid{git diff} block across \DataValue{v4five.total_diff_checked} logs matched \codeid{patch.diff} on candidate paths in \DataValue{v4five.total_diff_matched} slots (including E01 \codeid{django\_\_django-11099}, \DataValue{v4five.sub.e04.diff_matched}/\DataValue{v4five.sub.e04.diff_checked} in E04, and \DataValue{v4five.sub.v03.diff_matched}/\DataValue{v4five.sub.v03.diff_checked} in V03). On the remaining logs, raw \codeid{git diff} omitted untracked new files or differed in header format from plain unified diffs, confirming that post-hoc log parsing cannot replace a live $T_{\text{cand}}$ tree witness.
+
+By contrast, none of the \DataValue{v4five.ver.submissions_count} checked Verified submissions exhibited Type~I or Type~II patch swaps (\DataValue{v4five.ver.type_i} cases). On Lite Tier~L, moving from report-level bounds (\texttt{B3}) to execution-witnessed bounds (\texttt{CACTUS}) eliminates all overlapping submission pairs, reducing overlap from \DataValue{v4five.lite.b3_overlap_pairs}/\DataValue{v4five.lite.total_pairs} (\DataValue{v4five.lite.b3_overlap_adj}/\DataValue{v4five.lite.adj_pairs} adjacent) to \DataValue{v4five.lite.v4_overlap_pairs}/\DataValue{v4five.lite.total_pairs} (\DataValue{v4five.lite.v4_overlap_adj}/\DataValue{v4five.lite.adj_pairs} adjacent) because E01 drops below the other four entries while E06 retains its verified score.
+
+\begin{table}[htbp]
+\centering
+\caption{Five-channel forensic audit across hosted SWE-bench Lite and Verified submissions (\DataValue{v4five.total_slots} slots). T-I: silent patch swap; T-II: conflict patch swap; T-III: summary drift; T-IV: true degradation (test-only erased or fuzzy apply); S2-Rst: legitimate Stage-2 harness test reset (production edits survive, admitted by CACTUS); FM=F: containers with \texttt{core.fileMode=false}; $\Delta\underline{R} = \underline{R}^{\text{rep}} - \underline{R}^{\text{exec}}$.}
+\label{tab:five-channel}
+\input{generated/values/table_v4_five_channel_forensics.tex}
+\end{table}
+
+\FloatBarrier
+
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{Operational drift versus intentional gaming: OpenHands on Lite vs.\ Verified.}
+Our cross-split cohort captures a natural comparison from a single maintainer team. All-Hands~AI submitted OpenHands CodeAct~2.1 to SWE-bench Lite (E01, dated October~25) and four days later to SWE-bench Verified (V01, dated October~29). While Lite E01 exhibited \DataValue{v4five.lite.total_swaps}/\DataValue{pubeco.tasks_per_submission} mismatched patches (\DataValue{v4five.sub.e01.t1} silent Type~I, \DataValue{v4five.sub.e01.t2} conflict Type~II, and \DataValue{v4five.sub.e01.unres_swap} unresolved), Verified V01 exhibited \DataValue{v4five.sub.v01.t1}/\DataValue{v4five.ver.tasks_per_sub} swaps. That contrast points to operational packaging drift across parallel evaluation batches rather than intentional score inflation. At the same time, because E01 passed manual leaderboard inspection (\texttt{checked: true}), good-faith maintainer review alone is insufficient: leaderboard ingestion pipelines need automated patch-to-container witness checks to catch accidental cross-run mixing before publication. % data-lint: allow-next-line reason=submission date metadata
+
+\paragraph{Stage-2 witness design lessons for repository APR benchmarks.}
+Empirical forensics on the public cohort show why naive cryptographic hashing fails on real coding-agent harnesses. Across \DataValue{v4five.total_stage2_reset} public slots (\DataValue{v4five.total_stage2_reset_res} resolved, led by \DataValue{v4five.sub.e06.s2_reset_res} resolved tasks in Moatless Tools E06), agents included local regression tests in their patches, which the evaluation harness intentionally reset before applying the golden test suite. Checking only a single post-apply tree hash (\texttt{W2-1stage}) penalizes standard agent debugging behavior and cuts E06's credited score nearly in half. Modeling Stage~1 ($T_{\text{cand}}$) and Stage~2 ($T_{\text{eval}}$) explicitly preserves benchmark test isolation without false rejections while isolating genuine test-only erasures (\DataValue{v4five.total_type_iv} slots) and closing the visibility gaps left by \DataValue{v4five.total_filemode_false} mode-blind containers and \DataValue{v4five.total_apply_unlogged} slots lacking candidate apply logs.
+
+\paragraph{Low-friction CI adoption path.}
+Benchmark maintainers can adopt execution witnesses without modifying Docker images or test runners. Our drop-in collector (\codeid{swebench_witness_hook.py}) records snapshots at four harness points (\codeid{record_base}, \codeid{record_candidate_patch}, \codeid{record_test_overlay}, and \codeid{finalize}) and writes a schema v3.0 JSON witness. Across \DataValue{v4hook.profiles_count} working-tree profiles (up to 154 files including executables and symlinks), collection took a median of \DataValue{v4hook.median_ms}~ms (mean \DataValue{v4hook.mean_ms}~ms; largest-profile median \DataValue{v4hook.max_median_ms}~ms) and added \DataValue{v4hook.witness_bytes}~bytes per task, compared with tens of seconds for container test execution. Maintainers can deploy checks in three steps: (1) record \texttt{W1} transport patch digests inside \codeid{report.json} to block Type~I swaps immediately; (2) enable the \texttt{W2} three-stage POSIX collector to bind modes, apply operators, and $\Delta_{\text{test\_overlay}}$; and (3) anchor \codeid{joint_witness_sha256} in an external registry (\texttt{W3}) alongside the frozen contract, driver commit, and evaluator image digest. % data-lint: allow-next-line reason=benchmark profile file count
+
+\section{Threats to Validity}
+\label{sec:threats}
+\paragraph{Construct and internal validity.}
+An in-bundle witness (\texttt{W2}) catches accidental file mixing, stale caches, and partial edits, whereas detecting coordinated re-signing of both bundle and witness requires an external custodian digest (\texttt{W3}). In the confirmation and Repeat-12 cohorts, billing checks reconciled usage logs against frozen price cards rather than provider invoices. Our public five-channel audit identifies Stage-2 test resets from logged \codeid{git checkout} commands and candidate diff paths; custom harness modifications outside \codeid{git checkout} or unlogged fallback apply operators across the \DataValue{v4five.total_apply_unlogged} slots without \codeid{run\_instance.log} require live \texttt{W2} collection at evaluation time.
+
+\paragraph{External validity.}
+Our internal runs come from one research group (\DataValue{confirm.django_slots}/\DataValue{confirm.planned} confirmation slots on Django), and all retained historical exclusions belong to contract R10. The public audit examines \DataValue{v4five.total_submissions} hosted submissions (\DataValue{v4five.total_slots} slots) at one pinned commit of \codeid{swe-bench/experiments}. Type~I silent swaps appeared in one Lite submission (E01) and none of the five sampled Verified submissions, so these counts should not be generalized into a uniform leaderboard rate. Finally, the four portability checkers were implemented within this study to verify specification equivalence; independent external implementations remain useful future work~\citep{ralph2020standards,petersen2015mapping}. % data-lint: allow-next-line reason=contract identifier R10
+
+\section{Conclusions}
+\label{sec:conclusions}
+Agreement between a leaderboard summary and a per-task test report does not establish which patch ran inside the evaluation container. Recording three-stage POSIX file-tree witnesses (\texttt{W0}--\texttt{W3}) ties each report to the base tree, applied patch, and test-overlaid tree at \DataValue{v4hook.median_ms}~ms median overhead, yields identical decisions across four checker architectures (\DataValue{v4lad.portability_total}/\DataValue{v4lad.portability_total} cases), and avoids falsely rejecting legitimate harness test resets. Applying five-channel checks across \DataValue{v4five.total_slots} public SWE-bench Lite and Verified slots uncovered \DataValue{v4five.sub.e01.t1} silent patch swaps, \DataValue{v4five.total_anomalies} genuine Type~I--IV anomalies, and \DataValue{v4five.total_stage2_reset} legitimate Stage-2 test resets, demonstrating that three-stage execution witnesses are both practical and necessary for auditable coding-agent benchmarks.
+
+\section*{Data and Code Availability}
+The accompanying review artifact contains the verification code, collector hook, boundary suites, and de-identified capsules needed to regenerate all tables, figures, macros, and metrics offline without Git or network access. No third-party candidate or container patch text is stored or redistributed. Read-only access to the \DataValue{readmit.retained} historical, \DataValue{confirm.planned} confirmation, and \DataValue{repeat12.planned} repeat original archives is available through the custodian. An earlier artifact version is archived on \href{https://doi.org/10.5281/zenodo.24451705}{Zenodo}. % data-lint: allow-next-line reason=archived artifact DOI
+
+\section*{Conflict of Interest}
+The authors declare that they have no competing financial or non-financial interests to disclose.
+
+\section*{Funding}
+This research received no funding.
+
+\section*{Ethics Approval and Consent to Participate}
+Not applicable. This study analyzes software engineering benchmark artifacts and automated coding agent outputs and involves no human participants or animal subjects.
+
+\section*{Consent for Publication}
+Not applicable. No individual personal data from human subjects are included.
+
+\section*{Author Contributions (CRediT)}
+\textbf{Zhao Daping:} Conceptualization, Supervision. \textbf{Shi Honglei:} Conceptualization, Methodology, Software, Validation, Data curation, Formal analysis, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+During the preparation of this work, the authors used AI-assisted coding and editing tools (ChatGPT, OpenAI Codex, Cursor, and Antigravity) to develop and test code and to edit the manuscript. The authors verified every numerical result against pinned machine artifacts and take full responsibility for the content of the publication.
+
+{\small
+\setlength{\bibsep}{1pt plus 0.5pt} % data-lint: allow-next-line reason=bibliography layout spacing
+\bibliographystyle{style/plainnat}
+\bibliography{references}
+}
+\end{document}

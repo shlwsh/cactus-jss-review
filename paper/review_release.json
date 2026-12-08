@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "concept_doi": "10.5281/zenodo.23205936",
+  "license": "CC-BY-4.0",
+  "license_basis": "Existing owner-published Zenodo record 23205937 declares CC BY 4.0; same terms retained for CACTUS-origin review material.",
+  "third_party_terms": "Third-party material retains its own notices; LaTeX standard styles retain LPPL notices. Third-party cited full-text PDFs and external benchmark raw prediction texts are omitted.",
+  "paper_version": "4.1",
+  "artifact_version": "4.1",
+  "release_status": "emse_v4_1_submission_candidate",
+  "version_doi": null,
+  "release_url": null,
+  "previous_artifact_version": "1.52",
+  "previous_version_doi": "10.5281/zenodo.24451705",
+  "scope": "EMSE v4.1 execution-state patch-to-outcome forensics: three-stage POSIX mode-aware container transition witness algebra (W0-W3) with bifurcated Stage-2 test reset vs. Type IV degradation, drop-in swebench collector hook, 7-rung Information-Horizon Ladder (including naive W2-1stage wild false-rejection contrast) with 189/189 cross-engine specification portability, two embedded vector figures, and read-only five-channel forensic census across 4,000 hosted SWE-bench Lite and Verified slots"
+}

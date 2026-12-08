@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-03T14:48:12Z",
+  "purpose": "Independent frozen contract and Git driver source bytes for prospective confirm30 Policy B verification",
+  "contracts": [
+    {
+      "phase": "pre_rebind",
+      "contract_git_commit": "3bf36cde9bd4b765383ac323b787278c52cf4727",
+      "contract_repo_path": "ist/experiments/contracts/EXP-CACTUS-SWEBENCH-T07-CONFIRM30-OFFICIAL-FLASH-20261123T094448Z.json",
+      "capsule_file": "confirm30_pre_rebind_binding.json",
+      "file_sha256": "b3a27d2fb954900903fe66db9db456c7dea0298f169fa3c826d912dc32b0945a",
+      "canonical_sha256": "0b88bbdb056d5c505c094f8be4745aeb2f4e3b5bd9c5e87a0d63de56c4f248f0",
+      "source_commit": "ac4d704a64f2a296d8092ee162c34aba4178a51a",
+      "driver_relative_path": "scripts/cactus_swebench_predict.py",
+      "declared_driver_sha256": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    },
+    {
+      "phase": "post_rebind",
+      "contract_git_commit": "893c2edb6f201970bf88cf1761fdb0ef1594ffd3",
+      "contract_repo_path": "ist/experiments/contracts/EXP-CACTUS-SWEBENCH-T07-CONFIRM30-OFFICIAL-FLASH-20261123T094448Z.json",
+      "capsule_file": "confirm30_post_rebind_binding.json",
+      "file_sha256": "cc704ace914ce34daedacd79c5c1e7eda111662430e91f053354280c98526aca",
+      "canonical_sha256": "77b417da9da3441445a35eedc4b0b48c7ccf42533d67ba37bca1d8dd21ee452d",
+      "source_commit": "ac4d704a64f2a296d8092ee162c34aba4178a51a",
+      "driver_relative_path": "scripts/cactus_swebench_predict.py",
+      "declared_driver_sha256": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    }
+  ],
+  "drivers": [
+    {
+      "source_commit": "ac4d704a64f2a296d8092ee162c34aba4178a51a",
+      "driver_relative_path": "scripts/cactus_swebench_predict.py",
+      "driver_repo_path": "ist/scripts/cactus_swebench_predict.py",
+      "capsule_file": "driver_ac4d704a64f2_cactus_swebench_predict.py",
+      "sha256": "9c9c6df05ea9ad5390e9a229d07a74d4a21aeb571a4f0946e6a5c164abf5e14f"
+    }
+  ]
+}
